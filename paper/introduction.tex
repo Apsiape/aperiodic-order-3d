@@ -1,0 +1,70 @@
+\section{Order selected by the interaction}\label{intro}
+
+The existence of many nonperiodic phases leaves open the possibility of a periodic phase at the very same temperature. Miękisz and Taati \cite[\S6]{MT} point out that Gács's simulation \cite[Thm.~5.8]{Gacs} already implies uncountably many nonperiodic planar extremal Gibbs states. The new content is that no extremal Gibbs state has any period, with a unique invariant law, for one nearest-neighbour interaction. A period is a \emph{nonzero} translation fixing a law or configuration. Typical noisy samples can lack periods even when their law has all of them.
+
+\paragraph{Conventions.}
+On \(\Z^d\), \(d=2,3\), let \(T_v\) move content from \(x\) to \(x+v\). Write \(B_h(x)\) for a closed sup ball and \(B_h=B_h(0)\). Write \(\norm{\cdot}\) for the sup norm. A finite alphabet \(\A\) has a matching test on ordered pairs for each positive coordinate direction. Set
+\[
+ D_x(\sigma)=\sum_{i=1}^d \1\{(\sigma_x,\sigma_{x+e_i})\text{ fails test }i\},
+ \qquad X=\{\sigma:D_x(\sigma)=0\text{ for all }x\}.
+\]
+Call \(z\in X\) perfect. Each mismatch costs one. Add a translate at each site of a real table \(u\) on \(\A^{B_h}\). A ground-state measure minimises \(\eta(D_0+u)\) among translation-invariant laws. Given the exterior of any finite set, Gibbs weights are proportional to \(\exp(-\beta H)\) with all terms meeting the set included in \(H\). Extremality is among \emph{all} laws satisfying these conditional probabilities (the DLR equations). Invariance means invariance under the whole translation group. Full periodicity means \(d\) independent periods.
+
+\setcounter{mainthm}{1}
+\begin{mainthm}[The square lattice]\label{plane}
+For each integer \(h\ge1\) there are a finite nearest-neighbour matching rule on \(\Z^2\) and constants \(\delta,c,C>0\), \(\beta_0<\infty\) with the following properties for every \(\norm u\le\delta\).
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item There is a unique ground-state measure \(\mu\), with support \(X\ne\varnothing\). Each \(z\in X\) has trivial period group.
+\item At each \(\beta_0\le\beta<\infty\) there is a continuous equivariant family of extremal Gibbs states \((\rho_z)_{z\in X}\) with
+\begin{equation}\label{track}
+             \sup_{x\in\Z^2}\rho_z\{\sigma_x\ne z_x\}\le C e^{-c\beta}<1/2 .
+\end{equation}
+Almost surely the agreements have exactly one infinite nearest-neighbour component and the errors have only finite components even for sup-distance-one steps.
+\item At every such temperature \(\int_X\rho_z\,d\mu(z)\) is the unique invariant Gibbs law. Every extremal Gibbs state, including any outside the family, has trivial period group.
+\end{enumerate}
+\end{mainthm}
+
+\setcounter{mainthm}{0}
+\begin{mainthm}[The cubic lattice]\label{main}
+For each \(h\ge1\) one can choose a finite nearest-neighbour matching rule on \(\Z^3\) and constants as above, uniform for \(\norm u\le\delta\), such that
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item the unique ground-state measure \(\mu\) has support \(X\ne\varnothing\), and every \(z\in X\) has trivial period group,
+\item for \(\beta_0\le\beta<\infty\) there is a continuous equivariant family \((\rho_z)_{z\in X}\) of extremal Gibbs states with trivial period groups, satisfying \eqref{track} with \(\Z^3\) in place of \(\Z^2\) and the same cluster conclusions,
+\item \(\int_X\rho_z\,d\mu(z)\) is the unique invariant Gibbs law, and no extremal Gibbs state is fully periodic.
+\end{enumerate}
+\end{mainthm}
+\setcounter{mainthm}{2}
+
+In both theorems \(u=0\) gives finite-valued nearest-neighbour energies. For each fixed \(r\ge1\), error components remain finite if we join errors up to sup distance \(r\) and increase \(\beta_0\). The rule stays fixed.
+
+\clearpage
+\subsection{Which form of aperiodic order?}
+
+Van Enter conjectured periodicity of all planar finite-range extremals at positive temperature \cite[Conj.~2]{vanEnter} and discussed the prediction of finitely many phases \cite[p.~4]{vanSurvey}. The consequence of Gács’s simulation noted above already rules out both predictions. Theorem~\ref{plane} excludes even coexistence with an extremal having just one period. Distinct majorities distinguish the phases. At every depth \(k\) one can translate a perfect array to realise any origin of its grid modulo \(b^k\), where \(b\) is the block side. Compactness realises every compatible sequence of origins, giving uncountably many choices.
+
+\begin{table}[ht]
+\centering\small
+\caption{What a fixed positive temperature permits. Tracking means that the probability of error is uniformly small at every site of a specified reference.}\label{tab:scope}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.35\linewidth}@{\hspace{.04\linewidth}}>{\raggedright\arraybackslash}p{.61\linewidth}@{}}
+\toprule
+Construction & Periods and reference configurations\\
+\midrule
+Miękisz \cite{M90}, as stated in \cite[Thm.~3]{survey}
+ & A prescribed lower bound on periods in two directions. The temperature threshold depends on the bound.\\\addlinespace[4pt]
+Van Enter, Miękisz and Zahradník \cite{VMZ}
+ & In three dimensions the interaction decays exponentially but has infinite range along the Thue--Morse direction. The reference repeats in the other two.\\\addlinespace[4pt]
+Miękisz and Taati\newline \cite[Thms.~5.1--5.2, \S6]{MT}
+ & In four dimensions an Ammann tiling repeats in two extra directions. A homogeneous blank ground configuration is also allowed.\\\addlinespace[4pt]
+Theorem~\ref{plane} & In two dimensions every extremal breaks every nonzero translation. Just one law is invariant under all translations.\\\addlinespace[4pt]
+Theorem~\ref{main} & In three dimensions every perfect reference has a tracking extremal without periods. The invariant law is unique. No extremal has full periodicity.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Miękisz and Taati use 17 symbols and an error-correcting cellular automaton. Their Theorem~5.2 gives tracking Gibbs states and leaves their extremality unspecified. Their sea-island criterion \cite[\S3]{MT} motivates the cluster assertions here. Finite error components alone would allow infinitely many nested shells. Theorem~\ref{main} answers the three-dimensional question in \cite[\S6]{MT} and gives the invariant ensemble of van Enter \cite[Conj.~3]{vanEnter}.
+
+\paragraph{Why the plane matters.}
+Changing the boundary of a square of side \(L\) costs \(O(L)\) in log weights. A single putative period gives order \(L\) translates of a test. That suffices for a summable bound along a transverse line and hence for reading a grid origin at infinity. Full invariance gives order \(L^d\) translates against a cost of order \(L^{d-1}\). The cost per test tends to zero in either dimension and we can identify the entire mixture. These two uses of the boundary estimate require different limits.
+
+\paragraph{Reading guide.}
+Section~\ref{overview} states the defect bounds. The thermal proof uses the construction in Section~\ref{construction} only through Proposition~\ref{rule}. Section~\ref{ground} treats ground states. Sections~\ref{geo}--\ref{phases} prove the common estimates and construct the phases. Section~\ref{period} excludes even a single planar period. Section~\ref{invariance} identifies the invariant law in both dimensions and completes both theorems. The cubic uniqueness assertion, the explicit circuit and window verification, and the expanded inverse and weight proofs are additions in version 2.1.0. Section~\ref{discussion} compares the hypotheses with other models.

@@ -1,0 +1,79 @@
+\pdfoutput=1
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.08in]{geometry}
+\newcommand{\DoNotLoadEpstopdf}{}
+\usepackage{booktabs,array,enumitem,microtype,xcolor}
+\usepackage{tikz}
+\usepackage[font=small,labelfont=bf,margin=1.5em]{caption}
+\captionsetup{labelsep=period}
+\setlength{\textfloatsep}{18pt plus 4pt minus 2pt}
+\usepackage[unicode,colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdftitle={Aperiodic order at positive temperature in two and three dimensions},pdfauthor={Seth Douglas and Nidhal Mghirbi}}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\A}{\mathcal A}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert_\infty}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\F}{\mathcal F}
+\definecolor{sea}{HTML}{086861}
+\definecolor{rust}{HTML}{AD411C}
+\setlist{leftmargin=*,topsep=4pt,itemsep=3pt,parsep=0pt}
+\raggedbottom
+\clubpenalty=9000
+\widowpenalty=9000
+\setlength{\emergencystretch}{1.5em}
+\title{\vspace{-2.5em}Aperiodic order at positive temperature\\ in two and three dimensions\\[.3em]\small A planar model with no period in any pure phase and a stable cubic model}
+\author{\begin{tabular}{@{}c@{\qquad}c@{}}Seth Douglas & Nidhal Mghirbi\\[-1pt]\small\href{https://orcid.org/0009-0007-4708-3252}{0009-0007-4708-3252} & \small\href{https://orcid.org/0009-0005-6534-1118}{0009-0005-6534-1118}\end{tabular}\\[3pt]\normalsize\href{https://finite.works}{finite.works}}
+\date{\normalsize December 2026\vspace{-.9em}}
+\begin{document}
+\maketitle
+\begingroup\hyphenpenalty=10000\exhyphenpenalty=10000
+\begin{abstract}
+Miękisz and Taati observe that Gács’s simulation already gives uncountably many nonperiodic planar extremal Gibbs states, contrary to van Enter’s periodicity conjecture. Can a local rule force every pure phase to break every nonzero translation symmetry? We give a translation-invariant, finite-valued nearest-neighbour interaction on a finite alphabet on the square lattice for which, at every sufficiently low positive temperature, no extremal Gibbs state has a nonzero period. In three dimensions we answer the question left by Miękisz and Taati after their four-dimensional construction. No cubic extremal has three independent periods. In both models each perfect configuration is the uniform sitewise majority of an extremal state. These states form a continuous equivariant family. Mixing them under the unique invariant ground-state measure gives the unique translation-invariant Gibbs law. The error probability decays exponentially in inverse temperature. The diameter of each removed island is bounded by a polynomial in the number of mismatched bonds charged to it. We prove neither a linear bound nor an area law. The thresholds are existential. For each prescribed finite range we obtain stability under sufficiently small translation-invariant perturbations. The results concern lattices and leave continuum crystallization open.
+\end{abstract}
+\endgroup
+\begin{center}\small
+The language models Claude Opus 5.5, Claude Fable 5.2, GPT-6.2 Sol and GPT-6.2 Astra assisted with this work. The authors take responsibility for every claim (see \hyperref[method]{How this work was done}).
+\par Archive and programs: \href{https://doi.org/10.5281/zenodo.25135643}{doi:10.5281/zenodo.25135643}. The text first deposited on 12 December 2026 is expanded in version 2.1.0.
+\end{center}
+\noindent{\small\textit{Keywords}\quad Aperiodic order, quasicrystals, Gibbs states, matching rules, low temperature\par
+\noindent\textit{2020 MSC}\quad 82B20, 82B31, 37B10, 60K35\par}
+{\small
+\let\contentskip\addvspace
+\renewcommand{\addvspace}[1]{\contentskip{.25em plus 1pt}}
+\tableofcontents}
+\clearpage
+\input{introduction}
+\input{overview}
+\input{construction}
+\input{ground}
+\input{geometry}
+\input{weights}
+\input{equilibrium}
+\input{phases}
+\input{period}
+\input{invariance}
+\input{discussion}
+\clearpage
+\appendix
+\input{programs}
+\clearpage
+\input{references}
+\end{document}

@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: Please cite the paper.
+type: software
+title: "Aperiodic order at positive temperature in two and three dimensions"
+version: "2.1.0"
+doi: "10.5281/zenodo.25135643"
+date-released: '2026-12-13'
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25135643"
+    description: "All versions (concept DOI)"
+  - type: doi
+    value: "10.5281/zenodo.25175809"
+    description: "Version 2.1.0"
+authors: [{"family-names": "Douglas", "given-names": "Seth", "orcid": "https://orcid.org/0009-0007-4708-3252"}, {"family-names": "Mghirbi", "given-names": "Nidhal", "orcid": "https://orcid.org/0009-0005-6534-1118"}]
+keywords: ["aperiodic order", "quasicrystals", "Gibbs measures", "positive temperature", "Peierls argument", "tilings", "statistical mechanics", "two dimensions"]

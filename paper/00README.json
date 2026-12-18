@@ -1,0 +1,81 @@
+{
+  "sources": [
+    {
+      "usage": "toplevel",
+      "filename": "main.tex"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/audit.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/coordinates.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/execute.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/hulls_bits.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/hulls_sets.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/layers.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/paint.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/path.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/raster.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/reduced.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/rule.json"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/rule.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/rule2.bin"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/rule3.bin"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/strips.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/windows_formula.py"
+    },
+    {
+      "usage": "ignore",
+      "filename": "anc/windows_paint.py"
+    }
+  ],
+  "spec_version": 1,
+  "texlive_version": "2025",
+  "process": {
+    "compiler": "pdflatex"
+  }
+}

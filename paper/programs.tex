@@ -1,0 +1,94 @@
+\section{Finite computations}\label{programs}
+
+Use Python 3.10 or later with its standard library and assertions enabled. The archive is at \href{https://doi.org/10.5281/zenodo.25135643}{doi:10.5281/zenodo.25135643}. Run the commands separately in a writable copy of the program directory.
+
+\subsection*{Rule and exhaustive local counts added in version 2.1.0}
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\texttt{python -I -B rule.py --binary} & \texttt{python -I -B execute.py}\\
+\texttt{python -I -B coordinates.py} & \texttt{python -I -B paint.py}\\
+\texttt{python -I -B audit.py} & \texttt{python -I -B reduced.py}\\
+\end{tabular}
+\end{center}
+
+\paragraph{Rule size.}
+The generator prints the specification \texttt{rule.json}. The binary option writes the two read-only tables \texttt{rule2.bin} and \texttt{rule3.bin}, omitting terminal zero padding. The example \(p=256,\ e=27\) works for \(h=1\) with the choices of Section~\ref{geo}. For other parameters set \texttt{--p} and \texttt{--e} as in Sections~\ref{fixed} and~\ref{geo}. The example has \(b=1967\cdot2^{67\,109\,120}\).
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\(d\) & Raw bits & Letter input bits & Instructions & Table bytes\\
+\midrule
+2 & 134\,217\,800 & 1\,879\,048\,192 & 41\,956 & 1\,397\,840\\
+3 & 201\,326\,675 & 4\,697\,620\,480 & 91\,734 & 2\,194\,288\\
+\bottomrule
+\end{tabular}
+\end{center}
+Raw bits count the address widths and 72 other bits before word padding. The letter column gives the input length \(uN\), hence an upper bound \(2^{uN}\) on alphabet size. Precisely, let \(a_J\) count raw tuples on the rectangle of side two in axes \(J\) and one elsewhere that pass the unary and internal pair predicates. Then
+\[
+                 |\A|=\sum_{J\subseteq\{1,\ldots,d\}}
+                 a_J(2R)^{|J|}(t-2R)^{d-|J|}.
+\]
+Indeed exactly \(2R\) offsets cross a raw boundary on any axis. The generator specifies this set by membership. It never enumerates these enormous tuples. The function \texttt{instance} supplies the predicates \texttt{accepts} and \texttt{match} on word lists and their common graph. The audit exercises the templates on every input triple, decodes the generated slots at \(e=25,27\), and tests selected raw sweeps, ports and overlaps. A separate interpreter executes the emitted instructions using runs of bits. It includes positive and negative cases at the table instruction itself. These are interface tests.
+
+\paragraph{Exhaustive part.}
+Both histogram programs use the full fields of Section~3.3. One computes from coordinates, grouping equal backgrounds only with unchanged pulse displacements and ranks between lanes. The other paints the frame and signal arrays independently and reads the oriented words directly. The comparison within each case is equality of integer multiplicity dictionaries. Only after comparison is a digest used to compare the two saved reports, \texttt{coordinates.run.json} and \texttt{paint.run.json}. No decision about equality of two colourings depends on a hash.
+
+Each report has two frames. The smaller has solid length 48, gap length 9 and tracks at \(3,8,13,18,28,34,40\), giving side 399. The actual frame has side 1967. Each has eight interior cases, \(2\cdot2(7+2\cdot63)=532\) cut cases and \(9\cdot4+6=42\) vertical cases. For each frame the total is 582 cases and 2,015 assignments. The interior has 97 assignments, the cuts 1,624 and the vertical part 294. The last uses all seven positions, even though only two are needed. For the actual frame the distinct interior word counts are
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Visible instruction & Assignments & Words\\
+\midrule
+Idle & 1 & 387\\
+One ordinary direction, each & 6 & 585\\
+Transparent & 36 & 792\\
+Equality & 6 & 1\,287\\
+Inequality & 30 & 1\,305\\
+Count, each direction & 6 & 1\,827\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two reports agree. The completeness arguments in Lemmas~\ref{planar} and~\ref{raw} restore the fixed fields and allow all neighbouring instructions simultaneously. The reduction depends on the local frame and separation inequalities alone, so the full-size check applies at every admissible circuit size. With \texttt{--reduced} the generator uses the smaller frame. The reduced test runs all site and internal axial pair predicates at every coordinate of ten boxes, one colouring per instruction including both list directions. The two histogram engines handle the variation over colourings.
+
+\subsection*{Earlier finite calculations}
+\begingroup\small
+
+The eight additional programs give separate checks on selected examples and on planar hulls.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\texttt{python -I -B strips.py} & \texttt{python -I -B raster.py}\\
+\texttt{python -I -B windows\_formula.py} & \texttt{python -I -B windows\_paint.py}\\
+\texttt{python -I -B hulls\_sets.py} & \texttt{python -I -B hulls\_bits.py}\\
+\texttt{python -I -B layers.py} & \texttt{python -I -B path.py}
+\end{tabular}
+\end{center}
+The four programs in the middle rows each write a file in the working directory, replacing \texttt{.py} by \texttt{.run.json}. The two summaries in each pair should agree.
+
+\paragraph{Windows.}
+Both pairs test the 49 permutations and the two halves, using \(82\,173\) anchors. The first pair covers the first four rows, the second covers all rows. Counts are per case.
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Instruction & Assignments & Distinct strip words\\
+\midrule
+Transparent crossing & 36 & 840\\
+Equality & 6 & 1\,335\\
+Inequality & 30 & 1\,353\\
+Vertical count & 6 & 1\,935\\
+Horizontal count & 6 & 1\,935\\
+Vertical or horizontal list \(\{0,2,5\}\) & 3 & 627\\
+Linked or capped vertical line & 6 & 621\\
+Inactive box with cap visible in halo & 6 & 414\\
+\bottomrule
+\end{tabular}
+\end{center}
+These samples compress fixed fields and omit the continuation at a cap. The exhaustive table above includes it. The older counts pool interior and boundary anchors, explaining the different totals.
+
+\paragraph{Hulls.}
+Set searches build hulls from components. Bit masks propagate exterior access and locate exposed components. Both test rim connectivity, separation of outer hulls and the filled region for all \(65\,536\) masks on a \(4\times4\) square with free margin and all 64 choices of concentric layers on an \(11\times11\) square. The joint histogram counts bad sites, components, outer components, filled sites and total outer rim sizes with multiplicity. Infinite nesting requires the separate argument in Lemma~\ref{hulls}.
+
+\paragraph{Vertical motion.}
+On a reduced frame of pitch 11 with twelve shifts, one program updates layers and the other places contributions along the path. Both compare seven lanes before printing the lane, anchor and signature counts and checksum \texttt{[7, 315, 315, 23887994618348]}. 
+\endgroup

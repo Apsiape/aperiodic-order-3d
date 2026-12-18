@@ -1,0 +1,103 @@
+\section{Tracking, clusters and extremality}\label{phases}
+
+We first work at a reference \(z\) for which Lemma~\ref{select} and eventual regularity hold under \(\rho_z\). Call these references good. All constants below are independent of the good reference.
+
+\subsection{From removals to sites and bonds}
+
+Every failed bond is charged to exactly one removal, almost surely. It starts at a deleted anchor and, as long as it is carried by a residual component, \eqref{thin} keeps a gap over that location. Indefinite survival would contradict eventual regularity. Its charge at removal belongs to a component within \(O_b(1)\) current units of the anchor of the removal. By \eqref{bottom}, \eqref{shrink} and disjointness of the residual counts, a level-\(j\) removal \(i\) satisfies
+\begin{equation}\label{size}
+              n_i\ge c_*'(5/3)^j m(F_i)\ge c_*'M(5/3)^j .
+\end{equation}
+In fact at each descent the sum of child masses is at least \(5/3\) times the parent mass, all the way down to the original deletions.
+
+\begin{lem}[Spatial covering]\label{cover}
+Balls of radius \(K b^j\) in original units about the occupied bin centres cover all errors relative to \(z\) and contain the corresponding charged bonds. More generally, for a fixed margin \(H_0\), a level-\(j\) gap within \(H_0\) current units of a specified point requires a covering ball of some level \(i\ge j\), allowing a constant \(K_{H_0}\) in place of \(K\).
+\end{lem}
+\begin{proof}
+Start at a sufficiently high regular patch giving the stabilised prediction at the point. Compare the prediction to the actual arrays by descending. If a parent patch agrees with its prediction, its regular interior determines the corresponding residual child patch, with the fixed geometric collar for inflation and storage. The actual child there can differ only in boxes inserted at that step. More precisely, for a desired child patch of radius \(l\), test the parent on radius \(l/b+C\) in parent units, with \(C\) covering the strip and the block collar. If the parent agrees and no repair box meets the desired patch, that patch is present and agrees, including its cell positions. At level zero a missing cell also covers the possibility that the original letter was stored by deletion.
+
+Thus a failed comparison must encounter a repair box while following these required patches upwards. At level \(i\) its location is within the original test radius plus \(C_b\sum_{d=0}^i b^d\) of the point, including the offset of the bin centre. The same reasoning starting with a whole margin at level \(j\) gives the second assertion. Enlarging \(K\) to cover the component and its bond endpoints proves the first.
+\end{proof}
+
+A point lies in only \(C_b\) possible covering balls per level. The union bound in \eqref{bins} gives
+\begin{align}
+ \sup_x\rho_z\{\sigma_x\ne z_x\}&\le C_b\sum_{j\ge0}p_j\le Ce^{-c\beta},\label{site}\\
+ \rho_z\{\dist(x/b^j,E_j)\le H_0\}&\le C_{b,H_0}\sum_{i\ge j}p_i .
+ \label{missing}
+\end{align}
+Here \(x\) is in original coordinates in both lines. For a finite set \(S\) of bonds, let \(\B(S)\) contain all bins whose enlarged balls can charge one of them. There are at most \(C_b|S|\) such bins per level. With \(N_S\) the sum of their counts, expand a finite product of
+\(1+I_{j,B}(e^{\kappa n_{j,B}}-1)\), apply \eqref{bins} and use increasing limits. This yields
+\[
+          \E_{\rho_z} e^{\kappa N_S}
+            \le\prod_{j\ge0}(1+p_j)^{C_b|S|}
+            \le\exp\left(C_b|S|\sum_j p_j\right).
+\]
+If all requested bonds fail then \(N_S\ge |S|\). Markov's inequality and \(\kappa=\beta/4\) give \eqref{bonds} for large \(\beta\). This is a bound on the actual marginal, with all other defects summed. For connected sets of dual faces through an anchor the number of shapes of size \(m\) is at most exponential in \(m\), by walking twice around a spanning tree in any fixed bounded-degree adjacency. The argument for disconnected charges within a large region instead uses the scale labels in \eqref{bins}.
+
+\subsection{Connections in two samples}
+
+Take independent samples from two Gibbs laws with the same reference \(z\), each satisfying eventual regularity, \(Z=z\) almost surely and \eqref{bins}. The two laws may differ. Label a covering ball by copy, level and bin, and enlarge its radius to \(R_j=K_r b^j\) to include the range-\(r\) steps. A specified finite set of distinct labels occurs with probability at most the product of the \(p_j\)'s, by independence between copies and \eqref{bins} within each copy. A path of errors in their union from \(x\) to distance \(s\) gives a chain of intersecting enlarged balls. Erase loops to make all labels distinct while retaining the end balls.
+
+For fixed levels \(j_1,\ldots,j_l\), there are at most \(C R_{j_1}^d\) choices for the first label. Each successive choice costs at most
+\[
+          C(R_{j_i}+R_{j_{i+1}})^d
+                   \le C'R_{j_i}^d R_{j_{i+1}}^d ,
+\]
+including the choice of copy. Thus the count is bounded by \(\prod_i C''R_{j_i}^{2d}\). Since \(s\le 2\sum_i R_{j_i}\) and \(0<\theta=\log_b\gamma<1\),
+\[
+                        s^\theta\le (2K_r)^\theta\sum_i\gamma^{j_i}.
+\]
+Use half the exponential cost for this inequality. The remaining sum over chains is bounded by
+\[
+       \sum_{l\ge1}\left(\sum_{j\ge0}2C''R_j^{2d}
+                         \exp(-A\beta\gamma^j/4)\right)^l .
+\]
+The inner sum is below \(1/2\) for large \(\beta\). This proves \eqref{connect}, and in particular all these error components are finite almost surely, by countability of the possible starting sites.
+
+\subsection{Why there is a single infinite sea}
+
+Call sup-distance-one adjacency star adjacency. We use the one-copy consequence of \eqref{connect} for star paths. The possibility of nested finite shells makes existence a separate issue from uniqueness.
+
+\begin{lem}[The agreement cluster]\label{sea}
+Almost surely the agreements with \(z\) have a unique infinite nearest-neighbour component. They also have a unique infinite star component.
+\end{lem}
+\begin{proof}
+First partition \(\Z^d\) into two nonempty nearest-neighbour connected sides. Their crossing edges form a single class under the relation generated by lying on a common unit square. Indeed each square crosses the cut evenly, so each class separately has even intersection with every square. Every finite closed walk is a sum of squares modulo two, by commuting steps in different coordinate directions and cancelling reversals. If there were two classes, join the endpoints of one crossing edge from each class by paths within the respective sides. The resulting walk crosses the first class exactly once, a contradiction. Consequently the crossing endpoints on either given side are star-connected.
+
+Suppose two infinite agreement components exist. Take one and the connected component of its complement containing the other. Add the remaining complement components to the first side. Each touches the original component, so both sides are connected. The cut must be infinite, because outside a sufficiently large cube the lattice is connected and both sides extend arbitrarily far. On the second side every crossing endpoint is an error, since its neighbour across the cut belongs to the original agreement component. This gives an impossible infinite star-connected error set.
+
+For existence, suppose all agreement components are finite. Adjoin to \(B_m\) all agreement components meeting it or adjacent to it, and fill all finite holes of this finite connected set. The outer boundary on the infinite side consists of errors. Indeed an exterior neighbour of an adjoined agreement would belong to the same component if it agreed, and all agreeing neighbours of the original cube were adjoined. Filling holes adds no new neighbours on the infinite side. By the cut argument this boundary is star-connected. It meets both first-coordinate rays, in particular at \(ke_1\) for some \(k>m\) joined by errors to distance at least \(k\). For each \(m\) the probability of this event is at most
+\[
+                         \sum_{k>m} C\exp(-c\beta k^\theta),
+\]
+which tends to zero. This excludes infinitely nested shells.
+
+Existence for star adjacency follows at once. For uniqueness repeat the two-side argument in the star graph. Replace each diagonal step by coordinate steps in its unit cube, using triangles in that cube. Thus triangles there and coordinate squares generate finite closed walks modulo two. Endpoints on a given side in each generator are star-adjacent, so the same contradiction applies.
+\end{proof}
+
+\subsection{Extremality and exceptional references}
+
+\begin{lem}[Exchange of disagreements]\label{swap}
+If independent samples from two Gibbs laws for the same interaction have only finite disagreement components at a range at least the interaction diameter, the laws coincide and are extremal.
+\end{lem}
+\begin{proof}
+For a local observable \(f\), exchange the two samples on every component of their actual disagreement set meeting \(\supp f\). Almost surely this changes only finitely many sites. To justify invariance of the product law, first exchange only those components in a finite box which meet \(\supp f\) and are insulated by the chosen range from the exterior. This choice is invariant under exchange since the disagreement set is unchanged. The map is an involution. Each interaction sees at most one disagreement component and the two samples coincide at the other sites of the interaction. The sum of the two energies in the conditional product kernel is therefore unchanged. The exchanges stabilise almost surely as the box grows.
+
+The limiting exchange interchanges the values of \(f\), so the two laws agree on every local test. Now the copies are identically distributed. The exchange also preserves every tail event \(T\) of the first sample. Consequently, writing \(\sigma,\tau\) for the two samples,
+\[
+       \E[\1_T(\sigma) f(\sigma)]
+       =\E[\1_T(\sigma) f(\tau)]
+       =\Prob(T)\,\E f(\sigma).
+\]
+This proves tail triviality by extension from local tests. If the law were a proper convex combination of two Gibbs laws, their densities with respect to it would be measurable outside every finite volume. Indeed both conditional kernels given the exterior are the same, so each density equals its conditional expectation given that exterior. Along an increasing exhaustion the reverse martingale limit makes the densities tail measurable, hence constant.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{joint} and existence in both dimensions]
+Increase \(r\) to at least \(\max(1,2h)\) for the proof. The two-sample disagreement set lies in the union of the errors relative to \(z\). Thus \eqref{connect} and Lemma~\ref{swap} give extremality for good references. Lemma~\ref{select} now gives the asserted invariant ensemble.
+
+Good references are dense by Proposition~\ref{freq}. For any \(z\in X\) choose good \(z_n\to z\) and a weakly converging subsequence of \(\rho_{z_n}\). Its limit \(\rho_z\) is Gibbs by locality. The estimates \eqref{bins}, \eqref{site}, \eqref{missing} and \eqref{bonds} pass to the limit on cylinders. So does \eqref{connect}, since one can stop a path on first reaching distance \(s\), with overshoot at most \(r\), and the product measures converge on cylinders. Repeat Lemmas~\ref{sea} and~\ref{swap} for this limit. Extremality does not follow from weak convergence alone.
+
+For completeness the reading in the limit is still \(z\). Equation~\eqref{missing} is summable over \(j\), giving eventual regularity. For a fixed finite test the prediction at level \(k\) can differ from the limiting reading only if a required margin at some level \(j\ge k\) is incomplete. Under the approximating laws this has probability at most \(C\sum_{j\ge k}\sum_{i\ge j}p_i\) by \eqref{missing}. At fixed \(k\) the prediction is local and \(z_n\) eventually equals \(z\) on the test. Passing to the subsequence and then sending \(k\) to infinity proves the assertion. Eventual charging, Lemma~\ref{cover} and \eqref{size} now apply unchanged. Eliminating \(j\) between \(K b^j\) and \eqref{size} gives the stated polynomial diameter bound.
+
+Finally \eqref{site} gives probability greater than \(1/2\) to \(z_x\) at every site for large \(\beta\). Any period of \(\rho_z\) preserves these unique one-site majorities and hence \(z\). Proposition~\ref{freq} excludes every nonzero such period. Proposition~\ref{tailvar} already excluded full periodicity for arbitrary extremal Gibbs states. This completes Theorem~\ref{joint}. In both dimensions we have so far constructed a tracking extremal over each reference and one invariant ensemble. Continuity and uniqueness will follow in Section~\ref{invariance}.
+\end{proof}

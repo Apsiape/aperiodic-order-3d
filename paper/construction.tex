@@ -1,0 +1,230 @@
+\section{Balanced matching rules in both dimensions}\label{construction}
+
+Here is the precise input to the thermal argument. A collar of width \(a\) about a region consists of the additional sites within sup distance \(a\) of it. Inflation replaces parent sites by blocks on a specified grid. Recognition recovers that grid and the parent sites where enough of the child is visible.
+
+\begin{prop}[Local structure]\label{rule}
+For \(d=2,3\) there is an absolute collar bound \(c_*\) in block units. For \(W>4c_*\), a prescribed repair radius \(r_*>W\), and arbitrarily large choices of an integer \(b\), a finite matching rule on \(\Z^d\) with \(X\ne\varnothing\) has the following properties.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item A matching array has a unique grid of side \(b\) and a matching parent over the same alphabet. A matching parent inflates uniquely on the specified grid. These statements hold locally with collar \(c_*\), with consistent grids on overlapping interiors.
+\item An axis-parallel box of radius at most \(r_*\) surrounded by a matching shell admits a unique matching filling. The required shell width can be taken smaller than \(b/100\).
+\item The identity \eqref{balance} holds on each inflated block with its collar.
+\end{enumerate}
+\end{prop}
+
+We give the construction in stages. The fixed-point idea and the use of redundant overlaps for repair are due to Durand, Romashchenko and Shen \cite[\S\S2, 9--10, Thm.~12]{DRS}. The planar part uses the full boxes of Douglas and Mghirbi \cite[Lem.~12.1]{planar}. We give its local tests and the counting argument at the radius needed here. There are two changes of scale within a block. A \emph{raw} site carries the circuit or its background. It will be enlarged to a small cube of \emph{basic} sites. A physical spin is a window of basic sites. In particular the very letter that the circuit verifies will include that window.
+
+\subsection{Encoding a deterministic computation}
+
+Use six colours \(T,F,a_1,\ldots,a_4\), numbered \(0,\ldots,5\). Each vertex has a list and each edge requires equality or inequality. Boolean lists are \(\{T,F\}\), with inequality for negation. For an exactly-one relation \(E(b_1,\ldots,b_k)\) on \(k\le4\) literals, use a triangle of inequalities on \(\neg b_i,y_i,z_i\) with
+\[
+                   y_i\in\{a_i,T\},\qquad z_i\in\{F,a_i\}.
+\]
+A false literal forces \((a_i,F)\) and a true one forces \((T,a_i)\). Make the \(y_i\) pairwise unequal. An extra vertex with list \(\{a_1,\ldots,a_k\}\), unequal to all of them, must take the one released colour. Thus at least one and at most one literal is true, and all auxiliary values are forced. For the output \(w=x\wedge y\) impose
+\[
+ \begin{gathered}
+ E(d_{00},d_{01},d_{10},d_{11}),\qquad
+ E(\neg x,d_{10},d_{11}),\qquad E(\neg y,d_{01},d_{11}),\\
+ w=d_{11}.
+ \end{gathered}
+\]
+The selected pair has coordinates \(x,y\). Fresh occurrence vertices linked by equality avoid repeated incidences. Constants and all padding have singleton lists. Thus for given inputs the entire colouring is forced, with existence subject to any prescribed output tests.
+
+Represent a vertex by a row and a column of square boxes. Give both lines the same list, compare them for equality at their common crossing, and test an edge between vertices \(i<i'\) at the crossing of column \(i\) with row \(i'\). Other crossings transmit both values unchanged. Each line runs through whole boxes from its first site to its last, including overhangs beyond its comparisons. A turn consists of two such lines joined by an equality test. Each line has its own count and list tests.
+
+\subsection{The frame within a planar box}\label{frame}
+
+A box has side \(S_0=7(240+41)=1967\). Coordinates increase east and south, starting at zero. In each direction alternate solids of length 240 with gaps of length 41. The cut between boxes splits solid zero between offsets 119 and 120. The seven gap centres within a box are
+\[
+                      140+281i,\qquad 0\le i<7 .
+\]
+A line uses the seven parallel gap centres as lanes. The colour is the position of its sole 1. The difficulty is to enforce that position globally while hiding its index from a local observer.
+
+The following field instructions specify unary and adjacent-site tests. All unused fields have a prescribed blank value distinct from active symbols. Copying along an interval means equality on each successive pair with the sending value tested at the source. The box addresses and their changes at cuts will be specified below.
+\begin{enumerate}[label=\arabic*.]
+\item Copy each axis's gap flag and gap offset, last-solid-site flag and first- and last-site-of-box flags in the perpendicular direction. Check gap entry at 0, successive offsets, and exit at 40. In a solid-by-solid rectangle store both solid offsets and both indices modulo 7. Increment the appropriate offset, check entry 0 and exit 239, copy transversely and keep the pair of indices constant there. Test the last-solid flag at 239 and the box flags at the specified cut of solid zero. The solid before gap \(i\) has index \(i\). In a gap suppress both indices and the other axis's solid offset. In a double gap keep both gap offsets.
+\item To force the index increment across a vertical gap, the west rectangle of indices \(i,j\) sends the code of \((i+1,j)\) and the east rectangle checks its own code. Across a horizontal gap send \((i,j+1)\) south. Code \((i,j)\) by the seven values, in order from \(x=0\) to \(6\), of the permutation of \(\mathbb F_7\) given by
+\[
+ P_{ij}(x)=
+ \begin{cases}
+ (i+1)x+j,&i<6,\\
+ x^5+j,&i=6 .
+ \end{cases}
+\]
+Transmit the seven entries at transverse solid offsets
+\(24,56,88,104,152,184,216\), respectively. Copy across the gap only the individual symbol, blank elsewhere, without its track number.
+\end{enumerate}
+Both the first four and the last three entries separately identify the pair. Two affine maps agreeing at two arguments coincide. The exceptional list before translation is \((0,1,4,5,2,3,6)\). Neither half is an arithmetic progression in the field and distinct translations differ everywhere. This also verifies increments at a truncated solid. A perpendicular solid occurs within 42 sites since gaps have forced exits. There the solid offsets enforce the required lengths, and the copied flags and permutation tests propagate the phases. Thus any sufficiently large intact region forces the stated frame in its interior. In particular a region made entirely of gaps cannot persist.
+
+\subsection{Lines and tests}
+
+On each active ordinary line carry a bit along each lane at gap offset 20, constant through the entire box. Across a cut impose equality exactly when the two boxes are linked. The two directions have separate fields. Instructions are determined by addresses. They contain no data-dependent choice.
+
+\paragraph{List.}
+For a vertical line, on the first row of its list box send membership of each lane in the list across the gap from the preceding solid. Require zero for a forbidden lane, always forbidding lane 6. Interchange the axes for a horizontal line.
+
+\paragraph{Comparison.}
+At a double gap the northwest solid rectangle knows whether the preceding indices agree. Send this bit down the last solid column immediately to the west and then east in every row of the intersection. On a marked centre crossing require equal bits for equality, or forbid two ones for inequality. Transparent crossings carry no mark.
+
+\paragraph{Count.}
+In the count box of a vertical line, the seven horizontal lanes are counters modulo 7. Counter \(j\) begins with \(j\) at the west and ends with \(j+1\) at the east. Send these prescribed endpoint values from the solid rectangles down the gaps at the first and last columns. Record the value before and after each site, matching the outgoing value to the next incoming value. At a centre crossing add the vertical bit, elsewhere add zero. The total of seven bits lies between zero and seven and equals \(1\bmod 7\), so precisely one bit is 1. All counter values are forced. Transpose this rule for horizontal lines.
+
+With one pulse per line the comparison tests implement exactly the desired colour relations. A count or list box lies away from crossings, with ordinary guards. No ordinary line along a counter axis meets its endpoints. At a cap only the continuation across the cut is absent. Across a lateral face port the linked line continues straight. The spacings below realise all these conditions.
+
+\paragraph{Field dictionary (version 2.1.0).}
+The executable specification is \texttt{rule.py}. Write the two box addresses first, then the raw height in dimension three, then one word with the following low bits in increasing order. For each pair the \(x\)-field precedes the \(y\)-field. A line is indexed by its transverse axis, so the \(x\)-pulse runs vertically. A counter is indexed by the transverse axis of its own lane. The two counter readings are separate.
+\begin{center}\small
+\begin{tabular}{@{}rlp{.61\linewidth}@{}}
+\toprule
+Bits & Field & Values and support\\
+\midrule
+0--3 & Cut flags & First and last for \(x\), then first and last for \(y\).\\
+4--15 & Gap offsets & Zero in a solid, otherwise offset plus one.\\
+16--17 & Solid ends & One precisely on the last solid site.\\
+18--33 & Solid offsets & Offset plus one in a solid rectangle.\\
+34--39 & Indices & Index plus one in a solid rectangle.\\
+40--43 & Pulses & Bit plus one on each active centre lane.\\
+44--47 & Lists & Membership plus one on each test gap at the first longitudinal site.\\
+48--53 & Terminals & Prescribed residue plus one across a counter gap at either end.\\
+54--59 & Before & Incoming residue plus one at each counter site.\\
+60--65 & After & Outgoing residue plus one there.\\
+66--68 & Track & Code symbol plus one on the prescribed track.\\
+69--70 & Mark & Equality indicator plus one on the side route and double gap of a comparison.\\
+71 & Vertical signal & Zero on the plane, otherwise the transported bit.\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every unspecified entry is zero. Off the plane bits 4--70 vanish. There are no other letters or flags, in particular no track number or instruction stored beside a bit. In the executable rule \texttt{Site} tests ranges, supports, flags, the local arithmetic, endpoints, comparisons and lists. The two oriented calls of \texttt{horizontal} compare addresses, flags, offset and index transitions, sources, copies, ordinary continuity and counter succession. A sender in a solid rectangle uses its transverse offset to send a code entry or the blank. Both fields in a solid rectangle are checked even across the cut of solid zero. The two calls of \texttt{vertical} handle the straight and displaced pairs in dimension three. In particular the only diagonal test concerns a shift. The layout below determines \emph{all} the conditional instructions, including where a zero is required. A pair of adjacent active ordinary lines along their common direction always links. On each port line the two disjoint intervals are separated internally by more than one box.
+
+\begin{lem}[Planar counts]\label{planar}
+Fix the instructions and links in a full box and its neighbours. The multiset of oriented raw radius-one windows with centres in that box, including their exterior parts, is independent of all allowed signal values.
+\end{lem}
+\begin{proof}
+We give both the exhaustive reduction and the counts behind it. Let \(I=[0,S_0-1]\cap\Z\), and \(B\) be the union of the seven three-site intervals about the lane centres. In the field dictionary the only entries that can change with a colouring are the pulses and the two counter readings. Thus a changing planar word has its anchor in
+\[
+                  (B\times I)\cup(I\times B).
+\]
+This statement includes words seeing only an exterior signal. Every box has the same candidate coordinates and a pulse is at least 140 sites from each parallel boundary. A corner word sees no signal. Conversely include every such anchor, even if the fields there happen to be constant.
+
+\emph{Interior.} Delete the first two and last two rows and columns of anchors. Each remaining window lies entirely within one box and misses both list and terminal fields. The only possibilities are idle, either single direction, two ordinary directions with transparent, equality or inequality crossing, or either count direction. Indeed two ordinary lines use different directions and a count uses both, since count and list locations are guarded. The vertical launch in dimension three adds no plane field. Hence no neighbouring instruction is visible here. This leaves \(42(S_0-4)-441=82\,005\) anchors. At a fixed displacement from a lane the visible transverse gap offsets are identical on all seven lanes. Every site read is in at least one gap, since the greatest distance from the centre in that coordinate is two.
+
+\emph{Boundary.} For each of the two orientations take the longitudinal cut as zero and the anchor coordinate as \(-2,-1,0,1\), separately on the two sides. In the transverse direction retain just \(B\). These strips are disjoint from one another within each box. Each window sees sites on at most two sides of one cut. The longitudinal solid is at offsets \(117,\ldots,122\), so no track, mark, perpendicular pulse or other solid boundary can appear. Denote an absent parallel line by \(0\), an ordinary line by \(P\), a counter by \(K\), and a line with a visible list by \(L_A\), \(\varnothing\ne A\subseteq\{0,\ldots,5\}\). Only the side starting at zero can show a list. Including harmless extra cases, the entire table of pairs is
+\[
+   00,\quad 0P,\quad P0,\quad PP,\quad
+   0L_A,\quad PL_A,\quad 0K,\quad K0,\quad KK .
+\]
+A counter has fixed endpoint data throughout this neighbourhood. No ordinary line can abut it on the same axis, by the guards. Two visible ordinary parts must link. In particular \(P0\) and \(0P\) include the continuation on the active side and its appearance in the inactive box's halo. Labels \(0,P\) describe only the parallel fields visible here, irrespective of all other instructions in either box. The four strips contribute \(4\cdot42\) anchors per box. This partition is exhaustive for a box with any eight neighbours. Choices shared by different strips cause no difficulty because the histograms are added, with each summand constant separately over its allowed values.
+
+For the finite verification in Appendix~\ref{programs} the eight interior cases use all legal pulse positions before list restrictions, and the cut cases use every nonempty mask, with the two sides counted separately. A fixed address can be restored in every position of an interior word. Across a cut one side bit per site restores its address, even at a reset. Thus equality of these dictionaries implies equality of full words for every setting of the addresses. Here is also a direct explanation of the equalities.
+
+\emph{One line in a longitudinal solid.}
+Take a vertical lane. Its transverse gap offsets are the same on every lane. In a complete longitudinal solid the track neighbourhoods are disjoint, away from both ends and the cuts. At every displacement from a track, each of the seven symbols occurs once against the same visible background. The index and the longitudinal offset are hidden. The blank portions and the end portions have fixed lengths and flags. The two interrupted halves of solid zero in this very box together give a full permutation, since they have complementary tracks, the same indices and box address, and the same pulse. Thus the signed change in the histogram from occupying a lane is independent of the lane. Along a horizontal lane the order of code arguments can differ, but each filling is compared in the same orientation.
+
+\emph{Double gaps.}
+At any fixed displacement seeing both lines, the multiplicities of \(11,10,01,00\) over all 49 crossings are \(1,6,6,36\). On the seven marked crossings they are \(1,0,0,6\) for equality and \(0,1,1,5\) for inequality. Subtraction gives the unmarked counts. Where just one line is visible each row or column has one mark and six nonmarks, with the same offsets at entry and exit. The side route of the mark lies 21 sites from the vertical centre and can see only the horizontal signal. It has one marked instance per horizontal lane. These counts include a comparison used as a turn.
+
+\emph{Counters.}
+In a fixed vertical gap the previous updates add the same residue to the seven incoming counters. Each residue still occurs once. At any given displacement near a crossing the incoming value and the update bit determine the before and after words. One gap advances all seven and six advance none. Between successive gaps each residue occurs once on a constant counter. For each residue the full longitudinal solid gives the track count just proved, regardless of which counter carries it. On the two end halves every individual counter has its prescribed value. The same partition with axes exchanged treats horizontal counts.
+
+\emph{Lists and cuts.}
+A lane changing from empty to occupied or back has membership bit 1. The test bit covers the gap width. Near a cut at most one ordinary direction can change in a window. The track and crossing neighbourhoods are disjoint from the cut, and a pulse is at least 140 sites from the perpendicular sides. For each displacement the visible instructions on both sides are fixed across eligible lanes. This covers a linked line, an end, a list in the adjacent box, and a pulse visible only in the exterior part of a window. Counter endpoints are fixed and insulated from any varying line on that axis. No other words change.
+\end{proof}
+
+\subsection{Four ports for the square lattice}\label{four}
+
+Put \(m=2^n\), \(q=S_0m\), \(D'=2^{\lfloor n/4\rfloor}\), and \(s_n=n^4\). A raw square of side \(q\) contains the whole circuit. On each axis increment the box address modulo \(m\) at a box cut, keep it constant otherwise and copy it in the perpendicular direction. The cuts at which the addresses reset give the sides of the square. The four sides each carry a word of \(s_n\) bits. Use the following coordinates in boxes, with both endpoints of every interval included.
+\[
+ \begin{gathered}
+ L_g(i)=128+64(gD'+i),\qquad
+ (A_i,V_i,C_i,F_i)=(L_0(i),L_1(i),L_2(i),L_3(i)),\\
+ l=A_0-24,\qquad u_*=F_{s_n-1}+24 .
+ \end{gathered}
+\]
+Take \(n\) large enough that \(s_n<D'\) and \(u_*+32<m\).
+\begin{enumerate}[label=\arabic*.]
+\item For \(0\le i<D'\) put both vertex lines at \(V_i\), on \([l,u_*]\). Test their lists and crossing relations as above.
+\item For \(0\le i<s_n\) put the north and south transfer rows at \(A_i,C_i\) and the west and east transfer columns at \(A_i,C_i\), all on \([l,u_*]\). Each is Boolean and equals its designated output vertex at the crossing with that vertex's perpendicular line.
+\item In column \(F_i\) put the north port on \([0,A_i+24]\) and the south port on \([C_i-24,m-1]\). Use these intervals in row \(F_i\) for the west and east ports. Test equality to the corresponding transfer. At each seam copy the entire seven-bit pattern pointwise to the facing port.
+\end{enumerate}
+The four line groups are disjoint. Every transfer meets its vertex and port, and the two ports on a common axis are separated. Other crossings are transparent. Put the count and list tests four and eight boxes from \(l\) for long lines and from the internal end for ports. Crossings have both coordinates divisible by 64. Tests are displaced by 20 and 16 from such multiples. Thus a counter endpoint has no ordinary signal on its axis. At every ordinary cut the two sides are linked or at least one is inactive. The addresses alone determine these instructions. Lemma~\ref{planar} summed over the \(m^2\) boxes proves the raw square count, including reads through the seams.
+
+\subsection{Six faces from one circuit plane}\label{six}
+
+In three dimensions keep \(m,q,D'\) as above. A raw cube has side \(q\). Its height counter modulo \(q\) is copied horizontally and incremented vertically. The plane at height \(q/2\) carries the circuit on an \(m\)-by-\(m\) array of boxes. Each horizontal box address runs from 0 to \(m-1\), increments modulo \(m\) at its cut, and is copied along the other horizontal axis. Copy these two addresses and their first- and last-site flags vertically everywhere, \emph{including across vertical seams}. Keep the solid indices, hidden offsets, tracks and planar tests on the circuit plane only. Thus successive planes have a common horizontal origin. In the other layers there is just one further signal bit per site.
+
+Here are line coordinates in box units. Each port word has \(s_n=n^4\) bits, with unused bits forced to zero. Set
+\[
+   L_g(i)=128+64(gD'+i),\qquad
+   l=L_0(0)-24,\qquad u_*=L_6(s_n-1)+24.
+\]
+Use \(0\le i<s_n\) except for the vertices, which use \(0\le i<D'\). Take \(n\) sufficiently large that \(s_n<D'\) and \(u_*+32<m\).
+\begin{itemize}
+\item Put the vertex rows and columns at \(L_2(i)\). The north and south transfer rows are at \(L_0(i),L_4(i)\) and the west and east transfer columns at the same respective coordinates. The lower and upper transfer rows are at \(L_1(i),L_3(i)\). All vertex and transfer lines span \([l,u_*]\). Each transfer is Boolean and compares for equality with the perpendicular line of its designated output vertex.
+\item In column \(L_5(i)\) a north port runs from 0 to \(L_0(i)+24\) and a south port from \(L_4(i)-24\) to \(m-1\). Transpose these intervals for the west and east ports in row \(L_5(i)\). Compare each port with its own transfer for equality. Across the corresponding seam copy all seven bits in place.
+\item In column \(L_6(i)\) use two separate Boolean vertical lines on the intervals of radius 24 about rows \(L_1(i)\) and \(L_3(i)\). Each equals the corresponding transfer at the crossing. Read the line eight boxes after that crossing, at the first raw row of a through box. Read the \emph{whole width} of the box as zeros except at the live pulse. This adds no index or other field to the plane.
+\end{itemize}
+For the long lines and the two short internal ones put count and list four and eight boxes from the low end. For a lateral port use the same distances from its internal end. All unassigned crossings are transparent. Crossing coordinates are multiples of 64, while checks are displaced by 20 and 16 from such coordinates. Thus the special boxes have the stipulated guards. The two read positions avoid both the checks and any transverse line. The overhangs fit inside the designated intervals and different face ports are separated even at their ends.
+
+For each \(i\) write \(y_-,y_+\) for the two raw read rows, so that
+\[
+              \Delta=y_+-y_-=128D'S_0<q/8 .
+\]
+On the adjacent layer below the circuit, prescribe the entire lower pattern, zero away from the indicated reads. Copy it straight down to the lower face. Above the circuit start with the upper pattern, again zero elsewhere. On \(\Delta\) successive steps in the middle of that upper slab shift the entire layer one row towards smaller \(y\) per step. On every other step copy vertically. Start the shifts at height \(3q/4\). The equality on a shift step compares \((x,y,z)\) with \((x,y-1,z+1)\), including all the zeros. The signals remain in the interior of the footprint. The shift has stopped well before the top face. Compare arriving and departing bits pointwise across the seam, so that the upper word must agree with the next cube's lower word. Only the signal moves. The addresses and flags always copy straight through. These tests force all data off the plane.
+
+\begin{lem}[Raw cube counts]\label{raw}
+The multiset of oriented raw radius-one windows centred in a full cube is independent of the legal computation and all compatible neighbouring computations.
+\end{lem}
+\begin{proof}
+First replace every off-plane signal by zero for counting purposes. For each height at which the window sees a circuit, all further visible fields are functions of the planar window and height. Apply Lemma~\ref{planar} box by box. All remaining windows are fixed.
+
+Now subtract the old word and add the new word at precisely those anchors seeing an off-plane 1. Near a launch, the union of the windows involved reaches at most two sites transversely from the live lane. In the planar slice near that first row there is no visible track, numerical lane index, mark, list, second line or endpoint. The neighbouring ordinary boxes carry the same straight line. Changing the lane translates the entire signed correction in \(x\), including the subtracted words. Farther from the plane only the horizontal box addresses and cut flags accompany the height and signal. At a given height the \(y\)-flags along the shift are identical for all \(x\)-choices. At a seam the pulses continue on the same lane. Other launches are out of sight. Translation between lanes preserves the condition that the anchor be in the selected cube, including for windows seeing a neighbouring cube's pulse. This proves equality of the corrections.
+
+For an explicit exhaustive list, take a window with three off-plane slices, and subtract the middle path ordinate. Its path rows in increasing height are \((a,0,-b')\), \(a,b'\in\{0,1\}\), also at starts, stops and seams. Affected anchors have ordinate within one of a path row, so all reads have ordinate within three of the middle row. In seven successive rows the box address and first and last flags have only nine possible patterns, represented by middle ordinates \(0,1,2,3,4,S_0-4,\ldots,S_0-1\) modulo \(S_0\). Repeated interior patterns have identical words after the fixed address is supplied. For each of the two launch directions use centre heights zero, one and two steps from the plane, truncating the signal at the plane. Only these six cases can involve the launch or touch its immediate continuation. The two launch corrections at centre height zero are disjoint in \(y\). The actual height and its possible wrap are fixed by slice position. The resulting 42 cases compare pairs of old and new oriented words, so a change in the population of subtracted words cannot go undetected. The remaining windows have already been counted with the off-plane field zero.
+\end{proof}
+
+\subsection{Overlaps and the finite fixed point}\label{fixed}
+
+In either dimension take \(t=2^p,\ R=t/8>10(r_*+W+100)\), so \(t>4(R+W+10)\). Replace each raw site by a cube of side \(t\) of basic symbols, carrying the raw symbol and offsets modulo \(t\) along each axis. Neighbour tests increment the offsets and require equality of raw symbols within a cube. Apply a raw pair test across the corresponding touching faces, edges or corners, as appropriate. Even the shift test compares basic sites at sup distance one. A physical letter is a radius-\(R\) cube of basic symbols satisfying all basic tests supported in it. Two neighbouring letters match when their translated overlap strips agree. These are ordinary nearest-neighbour tests. Put \(b=tq\).
+
+The circuit input is one proposed \emph{physical letter}. The circuit checks all its syntax and internal tests and outputs its \(2d\) overlap strips, in the same order on either side of a comparison. In a positive direction the strip omits the low slice, and in the opposing direction it omits the high slice. The Boolean face tests therefore compare exactly the common data. It is important that the simulated array itself carries overlaps at every step.
+
+\paragraph{An executable fixed point (version 2.1.0).}
+We specify a straight-line circuit to remove any dependence on a choice of universal machine. All the comparisons that follow are compiled into the list and edge constraints of Section~3.1. Put \(N=2^e,\ n=N/2\), with \(p<n\). Calculations are in \(N\)-bit words, least significant bit first. A raw record takes \(d+1\) words. The first two fields are \(n\)-bit box addresses. In dimension three the next is a height below \(1967\cdot 2^n\), fitting \(n+11\) bits. The last is the 72-bit field word. All unused high bits must vanish.
+
+\emph{Letter encoding.}
+The first \(d\) words give the basic offsets of the low corner modulo \(t\). Each axis meets one or two raw cells. It meets two precisely when the offset plus \(2R\) is at least \(t\). List the records at the \(2^d\) binary corners in lexicographic order, using a zero tuple at every absent corner. The input length is \(uN\) bits, where \(u=d+(d+1)2^d\). This describes the whole physical cube uniquely. The offset tests force its subdivision, and the intersection with any raw cell is a connected rectangle of constant raw data. The function \texttt{letter} tests each present record and all touching pairs, including the \((-y,+z)\) diagonal when both endpoints occur. For a positive face advance the starting offset by one, dropping the low record if it wraps. For either face recompute incidence using \(2R-1\) instead of \(2R\) on that axis. Fill absent records with zeros. Thus these canonical words agree exactly when the strips agree. Face order is negative then positive for each axis, in axis order. Pad each face with false bits to \(s_n=n^4\).
+
+\emph{Elementary circuit.}
+Number instructions by \(w\), bits by \(h'\in[0,N-1]\), and use vertex
+\[
+                     512(wN+h')+v,\qquad 0\le v<512.
+\]
+Slots 0 through 4 are three input pins, result and carry. The eleven templates in \texttt{template} are zero, free input, table, literal, complement, conjunction, sum, left and right shift stages, a checked copy and a copy. Unused pins and padding are false. The checked copy requires its result at bit zero to be true. Word zero is identically false. Each binary gate uses the forced gadgets above, with fresh internal vertices. In detail, with \(c=\operatorname{NAND}(a,b)\) the exclusive or is
+\(\operatorname{NAND}(\operatorname{NAND}(a,c),\operatorname{NAND}(b,c))\).
+Apply this twice for addition, first to the operands and then to their exclusive or and the incoming carry. The outgoing carry is the NAND of the two intermediate \(c\)'s. At bit zero ground the incoming carry, otherwise link it to the preceding bit in the same instruction. A shift stage \(i\) selects the original bit or the bit at displacement \(\mp 2^i\) by bit \(i\) of the shift amount. Out-of-range pins are grounded. Concatenating the \(e\) stages shifts by the amount reduced modulo \(N\). Constant shifts omit stages with zero selector. Other inputs link to earlier instructions. Each template has at most 512 vertices, tested when generated. The displayed order of word and bit makes these dependencies acyclic.
+
+\emph{Reading the graph.}
+The instruction slot length \(B_{\rm op}\) is the least power of two at least \(\max(128,8+3e)\). The low byte is the operation number, followed by three \(e\)-bit indices for two operands and a stage, or a nonnegative literal in the remaining bits. The read-only table begins with the instruction count in one slot. Next come the eleven arrays of 512 one-byte list masks, then eleven \(512\times512\) arrays of two-bit edge types in row order, with absent, equal and unequal coded \(0,1,2\). Use the upper triangle. Align to the next slot boundary and append the instruction slots, then zero-fill to \(N\) bits.
+
+For a proposed vertex divide by 512 and \(N\), obtaining \(v,h',w\) as remainder, remainder and quotient. Beyond the count the vertex is fixed false and isolated. Otherwise a shift of the table word and a mask recover the instruction. The opcode determines the template. For slots 0 to 2 compute the source vertex as above or force false if unconnected. At result slot 3 the literal operations, including the table itself, force the indicated bit, and a checked copy imposes its low-bit condition. These are exactly the list overrides in \texttt{Graph.decode}. For two distinct indices in increasing order, read their template edge if they have the same \(w,h'\). Otherwise the only possible edge is equality of the lower vertex to the source of a pin of the higher one. This is \texttt{Graph.edge}. The last \(2du\) instructions copy the output words in face order, so the location of each output bit follows from the count. Padding uses the result of word zero. The functions \texttt{layout} and \texttt{Graph.out} implement the intervals and comparisons of Sections~\ref{four} and~\ref{six}. In particular subtracting 128 and dividing by 64 at a line position gives the group and index by division by \(D'\).
+
+\emph{Closing the definition.}
+Build the verifier with the table word represented by a single distinguished instruction, whose result bits will have singleton lists. Operations on this symbolic word emit instructions just as operations on the candidate letter do. They never evaluate the table. After emitting the check and the output copies, fill the distinguished result lists with the bits of the now known read-only table. Its own instruction contains only the opcode. Consequently no field of the table has to contain a literal copy of the table. When a proposed record asks about a vertex of that instruction, the same table lookup returns its correct forced value. Thus the graph being checked is exactly the graph built. For any proposed letter, the bit templates give a unique extension if and only if the candidate passes, including when a test refers to the verifier itself.
+
+For clarity about word arithmetic, zero testing uses the top bit of \(x\mathbin{\rm OR}(-x)\) to detect nonzero words. Order tests use the sign of a difference. For admitted field widths the ordered quantities are bounded by \(2^{n+20}\) in magnitude for the choices below. These include all line and port addresses, the table positions, signed displacements and endpoint tests. Fields with noncanonical high bits fail separate bit tests regardless of any intermediate computations. Negative dummy indices on an unused branch cannot affect the output. Every shift used to select a meaningful table bit has index below \(N\). The largest code calculation uses the seven possible track arguments and reduction modulo seven. The compiler expands comparisons and choices into Boolean operations and sums, and multiplication by small constants into shifted sums.
+
+If the instruction count is \(l\), require in addition to the geometric inequalities
+\[
+ \text{table length before zero filling}\le N,\qquad
+ 512Nl<D',\qquad uN\le n^4<D',\qquad n/4+16<n .
+\]
+The code tests these bounds, using a stricter bit-length test for the vertex count. For fixed \(p,d\) the number of record and pair tests is fixed. Each involves a bounded number of word operations and table reads, with at most \(e\) stages per shift. Thus \(l=O_{p,d}(1+e)\) and the table uses \(O_{p,d}((1+e)^2)\) bits, including its fixed templates. All bounds therefore hold for large \(e\). This is an effective choice even with the geometric lower bound on \(b\) in Section~\ref{geo}.
+
+\begin{proof}[Proof of Proposition~\ref{rule}]
+In the plane the stretch offsets, frame and two address resets determine the grid within a few block widths. In three dimensions the height counter locates the circuit plane and vertical copying identifies the horizontal cuts on both sides of every slab. A complete block reads its proposed input, and acceptance and the port equalities give a valid matching parent on the interior. Conversely the parent fixes the verifier, the entire colouring, the lines and, in dimension three, all off-plane data. The resulting basic arrays join correctly at the seams. A bounded collar suffices to form the child overlap letters. For a numerical collar, first allow one block on each side to read the basic data and whole raw cells. From a given raw site a circuit plane is within \(q\) vertically. On that plane another \(2q\) in each horizontal direction sees both address resets bracketing the site and the full transverse solids needed to check gap codes. The resulting coordinates agree on overlaps by the copied phases, offsets and unique resets. Allow three more block widths to include the entire block and all its face neighbours, with their height paths and seam tests. The shift is less than \(q/8\) and no nonzero signal leaves the footprint laterally. A further two block widths suffice to form child letters and to make the same readings at adjacent blocks. These bounds fit \(c_*=20\) for recognition and for inflation, independently of the size parameters. This proves (a).
+
+There is a legal single letter in an idle part of a basic small cube, away from its boundary, with constant raw value. Inflating a matching cube of side \(l'\) fixes the entire basic interior. Discard the margin needed to form letters and witness tests. The new matching side is at least \(bl'-2(R+2)\), even starting at \(l'=1\). Recentring and compactness give a perfect array.
+
+For (b), a basic position is reported by all letter centres in a radius-\(R\) cube. Removing the overwrite box leaves these reporters connected by coordinate steps. Indeed choose a coordinate outside the box in each of the reporter intervals. From a surviving reporter keep one already exterior coordinate fixed, set all other coordinates to their chosen values, then set the first. This path stays in the reporter cube and avoids the hole even when only one other coordinate is available. Thus overlaps force agreement on every reconstructed value. Each basic test to be restored also has a reporter outside the box, since the common reporter intervals lose at most one site for an axial pair and at most two sites for the other tests and \(R\) is much larger than \(r_*\). A shell of width \(2R+4\) suffices. The reconstructed letters satisfy all tests and are forced. When the physical positions of cells must also be restored, the connected intact shell first fixes the unit grid.
+
+Finally a radius-\(W\) window reads at most basic radius \(W+R\). For a fixed offset modulo \(t\) it is a fixed function of a raw radius-one window. Summing over offsets and applying the square count in Section~\ref{four} or Lemma~\ref{raw} proves (c), including anchors on faces, edges and corners. The argument used only local acceptance and the actual seam comparisons.
+\end{proof}

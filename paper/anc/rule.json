@@ -1,0 +1,333 @@
+[
+  {
+    "d": 2,
+    "e": 27,
+    "p": 256,
+    "n": 67108864,
+    "word_bits": 134217728,
+    "slot_bits": 128,
+    "frame": 1967,
+    "solid": 240,
+    "gap": 41,
+    "tracks": [
+      24,
+      56,
+      88,
+      104,
+      152,
+      184,
+      216
+    ],
+    "packed_bits": 72,
+    "fields": {
+      "xFirst": [
+        0,
+        1
+      ],
+      "xLast": [
+        1,
+        1
+      ],
+      "yFirst": [
+        2,
+        1
+      ],
+      "yLast": [
+        3,
+        1
+      ],
+      "gap0": [
+        4,
+        6
+      ],
+      "gap1": [
+        10,
+        6
+      ],
+      "end0": [
+        16,
+        1
+      ],
+      "end1": [
+        17,
+        1
+      ],
+      "offset0": [
+        18,
+        8
+      ],
+      "offset1": [
+        26,
+        8
+      ],
+      "index0": [
+        34,
+        3
+      ],
+      "index1": [
+        37,
+        3
+      ],
+      "pulse0": [
+        40,
+        2
+      ],
+      "pulse1": [
+        42,
+        2
+      ],
+      "list0": [
+        44,
+        2
+      ],
+      "list1": [
+        46,
+        2
+      ],
+      "terminal0": [
+        48,
+        3
+      ],
+      "terminal1": [
+        51,
+        3
+      ],
+      "before0": [
+        54,
+        3
+      ],
+      "before1": [
+        57,
+        3
+      ],
+      "after0": [
+        60,
+        3
+      ],
+      "after1": [
+        63,
+        3
+      ],
+      "track": [
+        66,
+        3
+      ],
+      "mark": [
+        69,
+        2
+      ],
+      "flight": [
+        71,
+        1
+      ]
+    },
+    "raw_address_bits": [
+      67108864,
+      67108864
+    ],
+    "raw_candidate_bits": 134217800,
+    "physical_input_bits": 1879048192,
+    "physical_radius_power": 253,
+    "stretch_power": 256,
+    "block": "1967*2^67109120",
+    "window": "oriented sup balls; overlap match, radius R; balance for R+W<t",
+    "instructions": 41956,
+    "opcodes": [
+      "zero",
+      "input",
+      "self",
+      "literal",
+      "not",
+      "and",
+      "add",
+      "left",
+      "right",
+      "require",
+      "copy"
+    ],
+    "template_sizes": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      66,
+      587,
+      197,
+      197,
+      1,
+      1
+    ],
+    "used_vertices": 2883194365935616,
+    "log2_vertex_slots": 16777216,
+    "port_bits": 20282409603651670423947251286016,
+    "rom_bytes": 1397840,
+    "rom_sha256": "9d4f996ac6801149ad1f393591ca5dbb6c0aa97faed273e0babb02acdd93d06e"
+  },
+  {
+    "d": 3,
+    "e": 27,
+    "p": 256,
+    "n": 67108864,
+    "word_bits": 134217728,
+    "slot_bits": 128,
+    "frame": 1967,
+    "solid": 240,
+    "gap": 41,
+    "tracks": [
+      24,
+      56,
+      88,
+      104,
+      152,
+      184,
+      216
+    ],
+    "packed_bits": 72,
+    "fields": {
+      "xFirst": [
+        0,
+        1
+      ],
+      "xLast": [
+        1,
+        1
+      ],
+      "yFirst": [
+        2,
+        1
+      ],
+      "yLast": [
+        3,
+        1
+      ],
+      "gap0": [
+        4,
+        6
+      ],
+      "gap1": [
+        10,
+        6
+      ],
+      "end0": [
+        16,
+        1
+      ],
+      "end1": [
+        17,
+        1
+      ],
+      "offset0": [
+        18,
+        8
+      ],
+      "offset1": [
+        26,
+        8
+      ],
+      "index0": [
+        34,
+        3
+      ],
+      "index1": [
+        37,
+        3
+      ],
+      "pulse0": [
+        40,
+        2
+      ],
+      "pulse1": [
+        42,
+        2
+      ],
+      "list0": [
+        44,
+        2
+      ],
+      "list1": [
+        46,
+        2
+      ],
+      "terminal0": [
+        48,
+        3
+      ],
+      "terminal1": [
+        51,
+        3
+      ],
+      "before0": [
+        54,
+        3
+      ],
+      "before1": [
+        57,
+        3
+      ],
+      "after0": [
+        60,
+        3
+      ],
+      "after1": [
+        63,
+        3
+      ],
+      "track": [
+        66,
+        3
+      ],
+      "mark": [
+        69,
+        2
+      ],
+      "flight": [
+        71,
+        1
+      ]
+    },
+    "raw_address_bits": [
+      67108864,
+      67108864,
+      67108875
+    ],
+    "raw_candidate_bits": 201326675,
+    "physical_input_bits": 4697620480,
+    "physical_radius_power": 253,
+    "stretch_power": 256,
+    "block": "1967*2^67109120",
+    "window": "oriented sup balls; overlap match, radius R; balance for R+W<t",
+    "instructions": 91734,
+    "opcodes": [
+      "zero",
+      "input",
+      "self",
+      "literal",
+      "not",
+      "and",
+      "add",
+      "left",
+      "right",
+      "require",
+      "copy"
+    ],
+    "template_sizes": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      66,
+      587,
+      197,
+      197,
+      1,
+      1
+    ],
+    "used_vertices": 6303912478900224,
+    "log2_vertex_slots": 16777216,
+    "port_bits": 20282409603651670423947251286016,
+    "rom_bytes": 2194288,
+    "rom_sha256": "393c6fcc0c0738e57260cec339c9c752db33214902ac74d9b1d2d09fe749ac0c"
+  }
+]

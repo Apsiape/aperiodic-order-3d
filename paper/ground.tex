@@ -1,0 +1,39 @@
+\section{Ground states and stability under local changes}\label{ground}
+
+\begin{prop}[Frequencies and periods]\label{freq}
+Every perfect configuration has trivial period group. For each finite pattern, all complete supertiles of sufficiently high order have the same number of occurrences anchored in them, counting occurrences across the boundary. The unique invariant law on \(X\) has support \(X\).
+\end{prop}
+\begin{proof}
+A period preserves the recognisable grid, so each coordinate is divisible by \(b\). The quotient is a period of the parent. Iteration proves the first assertion.
+
+A supertile of order \(k\) is the descendant cube of one site after \(k\) inflations. A child window of radius \(l\) at a specified offset is determined by a parent window of radius at most \(l/b+c_*\), enlarging the absolute constant for rounding. Iterate until the radius is at most \(W\). Summing a pattern indicator over all the descendant offsets now gives a single function on radius-\(W\) windows. One further sum is constant by \eqref{balance}. This works for each larger depth too.
+
+For fixed depth the fraction of a growing cube in incomplete supertiles tends to zero uniformly in the grid origin. The resulting frequencies determine all cylinder probabilities by invariance. An invariant law exists by taking a limit of translation averages of a perfect configuration. If a pattern occurs at all, the supertile containing its anchor has a positive count, so its cylinder has positive measure. This proves full support. The same local dependence bounds the number of words on a cube of side \(l\). At depth \(k=\lceil\log_b l\rceil\) a bounded ancestor patch and the origin modulo \(b^k\) suffice. There are at most \(C b^{dk}\) possibilities, giving zero entropy per site.
+\end{proof}
+
+At \(u=0\), invariance and nonnegativity show that energy density zero is equivalent to perfect matching almost surely. The same counts also control perturbed energies. We include the argument since it clarifies the distinction between a boundary discrepancy on \(X\) and a cost for defects outside \(X\).
+
+\begin{prop}[Cost of a local table]\label{flow}
+For each finite radius \(h\) there is \(C_h<\infty\) such that every table \(f\) of that radius and every invariant law \(\eta\) satisfy
+\begin{equation}\label{floweq}
+       |\eta(f)-\mu(f)|\le C_h\norm f\,\eta(D_0).
+\end{equation}
+For a finite change of a perfect configuration, the absolute change in the sum of the translates of \(f\) is bounded by \(C_h\norm f\) times the number of mismatches created.
+\end{prop}
+\begin{proof}
+First take one cylinder indicator \(f\). By Proposition~\ref{freq}, \(f-\mu(f)\) sums to zero on each sufficiently high supertile on \(X\). Choose one such depth. Send the signed value at each site along a coordinate path in fixed axis order to the low corner of its supertile. The resulting oriented edge flow \(J\) is bounded and has divergence \(f-\mu(f)\), with outgoing minus incoming convention. This holds also at the corner by zero total sum. Recognition at fixed depth makes each edge value a translation-covariant local function. Extend each of these finite tables by zero on words absent from \(X\).
+
+The residual \(g=f-\mu(f)-\operatorname{div}J\) vanishes wherever a sufficiently large fixed neighbourhood has no failed bond. Otherwise a sequence with growing matching neighbourhoods and \(g\ne0\) at zero would limit along a subsequence to a perfect configuration with the same offending local word. Hence \(|g|\le C\sum_{x\in B_a}D_x\) for some fixed \(C,a\). The divergence averages to zero under \(\eta\). For a finite edit, subtract the original flow before summing, so that the divergence telescopes on a finite set. This gives both bounds. Sum over the finite pattern basis at radius \(h\) to obtain a common constant.
+\end{proof}
+
+In particular the energy density above that of \(\mu\) is at least
+\((1-C_h\norm u)\eta(D_0)\). Taking \(C_h\delta<1\) proves part~(i) of both main theorems. The finite-change estimate also shows that every perfect configuration is locally energy minimising.
+
+\begin{cor}[Boundary discrepancy]\label{discrepancy}
+For a fixed pattern and any finite set \(\Lambda\), its count with the prescribed anchor in \(\Lambda\) and support inside \(\Lambda\), in any locally matching filling, differs from its frequency times \(|\Lambda|\) by at most a constant times the number of boundary edges of \(\Lambda\).
+\end{cor}
+\begin{proof}
+Extend the filling arbitrarily. Sum the identity for the indicator from Proposition~\ref{flow} over \(\Lambda\). Only boundary edges contribute flux. A nonzero residual or an anchor with pattern extending outside requires proximity to a boundary edge within a fixed distance. The number of such anchors is bounded by a fixed multiple of the number of edges. This includes patches admitting no perfect extension.
+\end{proof}
+
+The corollary gives strict boundary control of the kind asked for by Miękisz \cite[\S2, Def.~1 and Open Problem~1]{fluct} for each fixed pattern on the same rule. At positive temperature we must also control the effective interactions created when defects are summed.

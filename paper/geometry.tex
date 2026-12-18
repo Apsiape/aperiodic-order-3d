@@ -1,0 +1,112 @@
+\section{Repair and rescaling of imperfect arrays}\label{geo}
+
+We work on a torus of side \(L\), with no assumption of a perfect periodic array. All bounds hold through any depth \(k\) with \(b^k\mid L\) and \(L/b^k\ge N_{\min}\). Choose \(N_{\min}\) once, larger than all fixed geometric margins, including the one in Section~\ref{period}. The change of variables here and the two connected sums in Section~\ref{weights} adapt the isolated-component argument of Douglas and Mghirbi \cite[\S\S5--6]{memory}. We describe all the data needed for classical spins.
+
+\subsection{Geometry and order of choices}
+
+Here and in Section~\ref{weights} we give explicit margins for the induction (version 2.1.0). Use \(c_*=20\) and \(c_0=100(c_*+h+10)\). Put
+\[
+                 P_0=100c_0,\qquad W=100P_0,\qquad \ell=100W.
+\]
+Write \(F^{+d}\) for the closed \(d\)-neighbourhood in the current units. A level-\(j\) array \(X_j\) consists of a packing of unit cubes with lower corners on the mesh \(b^{-j}\Z^d\), an ordinary letter on each cube, and data stored near its gaps. One current unit is \(b^j\) original spacings. Use half-open cells for assignment and the closure \(E_j\) of the unfilled region for distances. Require cells at distance at most two to align on a common grid and face neighbours to match. Different chambers can have different origins. At level zero delete the cells at the anchors of all failed positive bonds and within radius two of those anchors. Retain the deleted letters and the actual failure indicators at their locations. This defines \(X_0\) reversibly. Volume means area for \(d=2\).
+
+Group gaps by joining points at distance at most \(\ell\) and taking transitive closure. For each resulting component \(F\) set
+\[
+       v(F)=\vol(F^{+1}),\qquad m(F)=\max\{M,v(F)\}.
+\]
+Use the following choices, with distances always in the sup metric, including on the flat torus.
+\[
+ C_{\rm net}=10(\ell+2)(2P_0+12)^d,\quad
+ M=200C_{\rm net}+(1000W+10)^d,\quad
+ r_0=10^5(1+\ell)M,\quad r_*=101r_0 .
+\]
+A maximal net with mutual distances greater than one has at most \(v(F)\) points by disjoint half-balls. Unit balls about it cover \(F\). Joining net points up to distance \(\ell+2\) connects the net. In particular a small component has diameter at most \(100M(\ell+2)+2<r_0/10\). To decide smallness from a gap point, explore the elementary closed mesh cubes in its component in a ball of radius \(r_0\), stopping if a chain reaches radius \(r_0/2\). Such a chain rules out smallness by the diameter bound. If none does, no edge can lead out of the ball, so compute the exact thickened volume there. This test also detects winding or infinite components as large whenever they cannot fit in the ball.
+
+Take \(t=2^p,\ R=t/8\), with the least \(p\ge256\) giving \(R>10(r_*+W+100)\). For the support estimates put
+\[
+ D_1=10(2c_0+8)^d,\qquad C_2=400.
+\]
+Use the least exponent \(e\ge27\) in Section~\ref{fixed} passing the circuit size tests there and giving
+\[
+ b>10^4\big(R+r_*+C_{\rm net}+C_2(D_1+1)+\ell\big).
+\]
+Set \(N_{\min}=10^4(Wb+R+r_*+1)\), more than \(16(r_0+10)\) for Section~\ref{period}. No bound on a thermal parameter is used in these choices. Below \(C_b\) denotes a finite upper bound depending only on the rule and these fixed choices. Explicit bounds for the induction are specified in Section~\ref{weights}.
+
+\paragraph{Repair.}
+Fill precisely the small components at distance greater than \(Wb\) from every other component. Anchor each at the lexicographically first elementary gap corner in a local lift. For a small component on a large torus this means unwrapping across the unique long complementary interval on each circular projection. Take the box of radius \(3r_0\) about the anchor, rounded outwards on the grid of the intact shell. For precision, the annulus from \(2r_0\) to \(3r_0+2R+10\) about the anchor is covered without gaps. Chains of touching cells there fix a common grid since \(d\ge2\). Round the faces on that grid and take all cells on the inside. A cell cannot straddle the chosen boundary since it meets the aligned annulus. Thus even an enclosed region on a displaced grid is removed in its entirety. The shell of width \(2R+4\) lies within the annulus. Fill by Proposition~\ref{rule}(b), overwriting enclosed islands as well. Boxes and their required shells are disjoint. A pair close enough to prevent a removal is retained together. Thus there is no second round of eligible components. Denote the residual child by \(Y_j\) and its gaps by \(E_*\).
+
+\paragraph{Projection.}
+Keep every complete block in \(Y_j\) whose centre is farther than \(P_0b\) from \(E_*\). Divide positions by \(b\) and read the induced parent letters. In the new coordinates
+\begin{equation}\label{thin}
+        (E_*/b)^{+(P_0-2)}\ \subseteq\ E_{j+1}\
+                      \subseteq\ (E_*/b)^{+(P_0+2)} .
+\end{equation}
+Indeed a kept block has radius at most one in these units. Beyond the outer thickening the local grid exists through the required collar and the covering block passes the centre test. Nearby kept blocks, in particular those within \(P_0/2\) of one another, are compared in a common intact neighbourhood. Thus they align and adjacent letters match. The position of a block fixes the corner of its entire child array.
+
+\begin{lem}[Contraction]\label{contract}
+Each residual component \(F\) maps to a single new component \(G\), written \(F\to G\). Children at distance at most \(Wb\) map together. For each \(G\),
+\begin{equation}\label{shrink}
+                     m(G)\le \tfrac35\sum_{F\to G}m(F).
+\end{equation}
+\end{lem}
+\begin{proof}
+The two inclusions in \eqref{thin} and grouping distance \(\ell\) imply the mapping assertions and ensure that every new component has a child. To bound the thickening of \(F/b\), traverse a spanning tree of the separated net twice, using paths of total length at most \(2(\ell+2)v(F)\). Sample every \(b/2\) units along the walk. After rescaling, at most \(2+4(\ell+2)v(F)/b\) balls of radius \(P_0+6\) about these samples cover the required thickening, including one more unit. The volume cost is at most
+\[
+                       C_{\rm net}\big(1+v(F)/b\big).
+\]
+Take \(M,b>100C_{\rm net}\). Summing gives the volume part of \eqref{shrink}. For the floor, two children pay at least \(2M\). A single child must have \(v(F)>100M\), since any neighbour preventing its repair would map with it. This proves the bound also for components winding around the torus.
+\end{proof}
+
+\subsection{What is kept and what is summed}
+
+A spatial record consists of its level, position, field and value. Fix its position at the lower corner for a cell or a deleted letter, and at the anchor for a failure flag. Use the underlying physical mesh for all positions, rescaling when changing units. A level tag distinguishes copies of cells at different scales. There is one key for each level, position and field. Absent keys have a distinguished null value. No record contains a component identifier.
+
+Put \(D=c_0/4\). For a new gap component \(G\), store all ordinary residual child cells whose \emph{closed} cubes meet \(G^{+D}\) in parent units. Store also the old decoration records, at their own positions, in that region. The complement of the ordinary cubes determines the gaps. The level-zero records lie in the deleted cells. Inductively all decoration keys of any current component lie within \(D+1\) current units of it. Indeed a newly stored corner overshoots by at most \(1/b\) parent units, and \eqref{thin} places every old record inside its successor gap since \((D+1)/b<P_0-2\). This proves also that no old record is lost or copied twice. Use these prescriptions even if the gap fills the torus. An empty regular region needs no grid origin.
+
+\begin{lem}[Exact inverse]\label{inverse}
+An admissible decorated parent determines exactly one residual child. Its predecessors are precisely the compatible sets of isolated insertions into that child, including the empty set. Any subfamily of a compatible family is compatible. At a fixed new gap \(G\), holding the ordinary packing fixed, the number of choices of child positions and ordinary strip and gap data is at most
+\begin{equation}\label{strip}
+                         \exp\{C_b(1+j)m(G)\}.
+\end{equation}
+The tests for a component use its own data and at most \(4W\) of ordinary collar in current units.
+\end{lem}
+\begin{proof}
+Induct on the characterisation of the image of the original arrays. At zero the corners are integral. Restore the deleted letters, recompute the indicator of each failed bond touching a deletion and test that the deleted cells are exactly the radius-two neighbourhood of the failing anchors. All remaining bonds match by ordinary packing. This uses at most five units about the component and proves necessity, sufficiency and unique restoration.
+
+\paragraph{Reading a child before checking it.}
+Given the parent packing, test for each possible child corner \(x\) whether the rescaled cube \(Q_x=(x+[0,1]^d)/b\) meets the closed \(D\)-strip of a gap. If it does, use the stored key, including its absence. Otherwise the parent packing covers a collar of radius \(D-2\) about \(x/b\). Read the covering parent cube by the half-open convention and inflate on its actual grid. Return a cell precisely at its prescribed \(b^d\) child corners, with the appropriate letter. For an old decoration query use just the stored key, with null outside the storage region. This algorithm uses a parent ball of radius at most
+\[
+                D+3+c_*+3<c_0
+\]
+about the rescaled query. Indeed looking for a gap within \(D\) requires only the cubes covering that neighbourhood, and each such cube has its corner within one more unit. Inflation needs at most \(c_*\) further units. To read coverage of a point one can query all corners within one child unit. Each read is defined without checking the validity of a component. On inconsistent local input fix a default or reject that local query. The algorithm is exact on forward images by local recognition and inversion. On the overlap where a stored cube is farther than \(c_*+3\) from the gap, require agreement with this inflation as well.
+
+\paragraph{Testing the proposed inverse.}
+Require correct mesh, unique keys, no extraneous fields or entries, disjoint cell interiors, local alignment and matching at both levels. Use the reconstructed residual packing to test the two inclusions \eqref{thin} pointwise. Their radii in parent units are at most \(P_0+2\) in addition to reconstruction. These are finite polyhedral tests on unions of grid cubes. For the inner inclusion it suffices to check every residual gap against the ordinary parent cubes. There can be no such gap farther than \(D+2\) from the given parent gap set, by the inflation formula. For the outer inclusion inspect each parent gap point. Failure of either test rejects the data before any search following components. In consequence each residual component, with all its records, lies under a unique \(G\), by the same chain argument as in Lemma~\ref{contract}. A residual gap inside the strip of \(G\) cannot belong to a different successor.
+
+Compare the forward projection with the given packing. For every possible block centre within \(P_0+2c_0\) of a parent gap, check the distance rule, recognition where the distance permits, and exact presence or absence of the corresponding parent corner and letter. The search costs at most \(P_0+2c_0\) more units including the preceding read algorithm. Outside this band every candidate lies in a region obtained entirely by inflation through the recognition collar. The gap test passes there and the recognised blocks are exactly the given ones. Reapplying the storage convention now returns every key and only those keys. Local packing checks away from the band are automatic for the same reason.
+
+For each residual component perform the inductive image tests, needing \(4W/b\) of collar in parent units. Test ineligibility for repair. A small component is wholly found by the capped search and needs a second gap component at distance at most \(W\) in parent units. Such a neighbour must have the same successor. Even allowing \(2r_0/b\) for the search and \(c_0\) for reading, this costs less than \(4W\) from \(G\). All the other bands just used also fit since \(2P_0+4c_0<4W\). The mandatory ordinary packing tests use no decoration. Each remaining test can be assigned to just one \(G\), since distinct components have distance greater than \(\ell\). This proves that the reconstructed packing is admissible at the old level and that its projection with no removals gives the proposed data.
+
+\paragraph{Chambers.}
+This argument imposes no grid relation across a gap beyond the local alignment tests. In a chamber meeting the band, the stored positions determine the child grid wherever cells are stored. At its inner edge the agreement test compares those positions as well as the letters with the child positions generated from the ordinary cubes of that chamber. If no such interior exists the whole chamber is stored. If several chambers meet one band the test is repeated at each point using its actual covering cube. Propagation on connected intact sets follows from the local alignment test. No continuation across the intervening gap is used, even for nested chambers. This explains why testing a band works irrespective of the volume it surrounds.
+
+\paragraph{Image and fibre.}
+Conversely take an admissible \(X_j\) and repair it. An erased component loses all its records inside its rounded box. The new ordinary filling matches and the tests at every surviving component are unchanged, because the separation exceeds \(Wb\) and \(3r_0+2R+10+4W<Wb\). By the induction hypothesis on the image this repaired array is itself admissible. A large residual component is still large. Each small survivor has a witness within \(Wb\), and that witness could not have been removed. Thus the residual child passes all the preceding tests. This establishes both directions of the image assertion, including the empty predecessor at each inverse step.
+
+An insertion specifies the exact small gap and its decoration, and all ordinary cells inside its rounded box before repair. Test that box and its ordinary collar, including component validity, the canonical anchor and rounding, and equality after repair with the given residual packing. Require distance greater than \(Wb\) from every residual gap, and impose the same separation pairwise on proposed insertions. A single box, shell and component collar extend less than \(b\) child units from its anchor. Hence only the distance tests can interact. The distance test against the union is exactly the conjunction of the separate tests. No inserted gap joins a residual one, and all residual witnesses remain. Any subfamily therefore passes, and the inductive image assertion supplies an actual predecessor for it. Conversely the forward map recovers exactly the removed components and the contents of their boxes. This proves bijectivity without an ordering factor.
+
+\paragraph{Counting positions.}
+A unit net on \(G\) of at most \(m(G)\) points covers it. Every stored ordinary child corner is within \(D+2\) parent units of a net point. A fixed partition into child unit boxes thus needs at most
+\[
+             H_D m(G),\qquad H_D=(2b(D+3)+5)^d
+\]
+boxes. Use the partition only for counting and give each corner to its half-open box. At most \(2^d\) corners lie in a box by volume of disjoint unit interiors in its enlargement to side two. Encode an ordered list with empty slots, giving at most
+\[
+ (1+|\A|b^{jd})^{2^d H_Dm(G)}
+ \le \exp\!\left(2^d H_D[\log(1+|\A|)+d\log b](1+j)m(G)\right)
+\]
+choices. The cover depends only on \(G\). Outside it the ordinary packing fixes the inflation. Thus the complement and every child shape are determined, including narrow mesh gaps. This gives \eqref{strip}. The old decorations still have to be summed with their weights.
+\end{proof}
+
+\paragraph{Dependence of the forward maps.}
+Deletion costs four original units. To find all repairs affecting a point look for gap points within \(4r_0\), use the capped search around each and test separation by looking out \(Wb\) from the identified small set. The shell costs at most a further \(4r_0+2R+10\). Thus \(Wb+12r_0+2R+20\) child units suffice for every changed or retained local value. Projection adds at most \((P_0+c_*+4)b\) for gap tests and recognition, and storage at most \((D+3)b\). The total is less than \(10Wb\). An anchor and its charge on removal require the same search and the records of its identified small component. Merging or splitting an uncapped component remotely cannot affect any of these decisions, since neither a component name nor a total is copied to the output. At depth \(k\) the physical dependence radius for a point is at most \(4+10W\sum_{i=1}^k b^i\). These are cylinder maps. The inverse read radius proved above concerns individual spatial queries, without the potentially long component validity tests.

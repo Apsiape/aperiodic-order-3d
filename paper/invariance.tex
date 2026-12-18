@@ -1,0 +1,63 @@
+\section{The unique invariant law in both dimensions}\label{invariance}
+
+Take \(d=2\) or \(3\). Lemma~\ref{select} uses a torus limit. To identify every invariant Gibbs law we need its conditional estimate for an arbitrary such law \(\nu\). Proposition~\ref{tailvar} already gives eventual regularity and the same reference distribution \(\mu\) for all these laws. Throughout this section take the bin partitions with origin zero.
+
+\begin{lem}[Transfer by translations]\label{transfer}
+Fix a family \(\F\) of distinct bin indices below depth \(k\). Write
+\[
+       Q_{\F}=\prod_{(j,B)\in\F}I_{j,B}e^{\kappa n_{j,B}},
+       \qquad p_*=\prod_{(j,B)\in\F}p_j .
+\]
+For every bounded nonnegative local test \(H\) of \(X_k\),
+\begin{equation}\label{transfertest}
+                \E_\nu[H(X_k) Q_{\F}]\le p_*\E_\nu H(X_k).
+\end{equation}
+\end{lem}
+\begin{proof}
+Translate the pair of tests together on a sublattice of spacing a sufficiently large multiple of \(b^k\). Keep their entire dependence regions inside the cube of side \(L\), away from the seams. Write \(H_t,Q_t\) for these translates. We can take \(m_L\ge c_{\F,H,k}L^d\) translates for all sufficiently large multiples \(L\) of \(b^k\). All indices at each level lie in a common partition with no repetitions, even on the torus.
+
+At these fixed levels \(0\le H_tQ_t\le B<\infty\) uniformly in \(L,t\). Indeed \eqref{thin} confines the bonds charged to a removed component to a fixed physical box about its bin. The removal and its local history have bounded dependence radius. For \(0<s\le1\) Taylor's inequality gives
+\[
+              e^{sH_tQ_t}\le1+(s+C s^2)H_tQ_t,
+              \qquad C=Be^B/2 .
+\]
+For every subset \(S\) of translates, \eqref{withtest} with arbitrary nonnegative tests of \(X_k\) gives
+\[
+              \E_L\left[\prod_{t\in S}Q_t\mid X_k\right]\le p_*^{|S|}.
+\]
+Expand the product of the Taylor bounds. Its coefficients, including the common centring exponential, are nonnegative and measurable given \(X_k\). Thus
+\begin{align*}
+ \E_L\exp\left(s\sum_t H_t(Q_t-p_*)\right)
+   &\le \E_L\prod_t e^{-sH_t p_*}
+                  \left(1+(s+C s^2)H_t p_*\right)\\
+   &\le \exp(C' s^2m_L).
+\end{align*}
+The last inequality uses \(1+x\le e^x\). No independence between translates is required. Apply \eqref{outside} once to the exponential. Jensen's inequality, invariance and exact agreement of the interior tests with their infinite readings yield
+\[
+           \E_\nu[H(X_k)(Q_{\F}-p_*)]
+               \le C's+\frac{C_{b,\beta}L^{d-1}}{s m_L}.
+\]
+Send \(L\) to infinity first, then \(s\) down to zero. The constants may depend on \(k\) and on the original tests. This proves \eqref{transfertest}.
+\end{proof}
+
+\begin{proof}[Completion of Theorems~\ref{plane} and~\ref{main}]
+Hold \(\F\) fixed and apply Lemma~\ref{transfer} afresh at each higher depth \(k\), using as \(H\) a cylinder indicator of the local prediction of \(Z\), with a fixed default if the patch is incomplete. Stabilisation and bounded convergence give the inequality for the corresponding indicator of \(Z\). Disintegrate \(\nu\) over \(Z\) as \(\int\rho_z^\nu\,d\mu(z)\). As in Lemma~\ref{select}, tail measurability preserves the DLR identities. The nonnegative cylinder approximation in \(L^1(\mu)\) from that lemma applies since each \(Q_{\F}\) is bounded. Intersecting over the countably many families gives, for almost every \(z\),
+\begin{equation}\label{conditional}
+      \E_{\rho_z^\nu}Q_{\F}\le p_* \quad\text{for every }\F,\qquad
+      \rho_z^\nu\{Z=z\text{ and eventual regularity holds}\}=1 .
+\end{equation}
+
+Take two invariant Gibbs laws. On a common set of full \(\mu\)-measure their two conditional laws satisfy \eqref{conditional} at the same \(z\). The covering and chain estimates of Section~\ref{phases} apply to this pair. In particular the count of chains uses \(\prod_i C''R_{j_i}^{2d}\), with exponent six in dimension three. The series still converges since \(\gamma^j\) grows faster than \(j\). With \(r\ge\max(1,2h)\) every disagreement component is finite almost surely. Lemma~\ref{swap} identifies the conditional laws and proves extremality. Integration proves uniqueness of the invariant law.
+
+For any \(z\in X\) approximate by good references, possible by full support. The weak-limit argument at the end of Section~\ref{phases} gives \eqref{conditional} for each subsequential limit at \(z\). In particular the bound \(C\sum_{j\ge k}\sum_{i\ge j}p_i\) controls a local prediction before \(k\) tends to infinity. This is what recovers the prescribed tail value despite its possible discontinuity as a function of the sample. The same two-law comparison identifies any two limits, and exchange of independent copies of the limit gives extremality. Call the resulting law \(\rho_z\).
+
+All these laws satisfy the same missing-margin bound \eqref{missing}. Along any converging sequence of references the identical local-prediction argument gives \eqref{conditional} at the limit reference for every weak limit. Uniqueness by exchange and compactness now give continuity in the weak topology. Invariance of the ensemble and covariance of \(Z\) give \(\rho_{T_v z}=T_v\rho_z\) almost everywhere by disintegration, then everywhere by continuity and full support. Equation~\eqref{site} makes \(z\) the unique uniform sitewise majority. Lemma~\ref{sea} gives the cluster conclusion and Proposition~\ref{tailvar} excludes full periodicity for all extremals. In the plane Proposition~\ref{noperiod} excludes each nonzero period.
+\end{proof}
+
+\subsection{Periodic mixtures and translation eigenfunctions}
+
+Let \(g_k(Z)\) be the perfect grid origin modulo \(b^k\Z^d\). Under the invariant law it is uniform by translation covariance, and the origins are compatible under reduction. For \(a\in\Z^d\) the function
+\[
+          \exp(2\pi\mathrm{i}\,a\cdot g_k(Z)/b^k)
+\]
+is multiplied under \(T_v\) by \(\exp(2\pi\mathrm{i}\,a\cdot v/b^k)\). In particular one fixed temperature admits eigenvalues of unbounded order. Conditioning on \(g_k(Z)=s\) preserves the Gibbs kernels because the event is in the tail. The conditional law is invariant under \(b^k\Z^d\) and splits further by the next residue. These are distinct fully periodic, nonextremal Gibbs laws. Uniqueness in both theorems concerns only invariance under all translations.

@@ -1,0 +1,25 @@
+\section{Discussion}\label{discussion}
+
+\paragraph{Long bonds and local counts.}
+A short-range lattice gas can force aperiodic ground order \cite{Radin}. Miękisz \cite{M86,M90} studied phases without periodic ground configurations. His survey \cite[\S3, Thms.~2--3]{survey} illustrates the difficulty with long Robinson arrows whose faults can be confined to the ends. A related difficulty arises even with independent errors along a chain. If a binary bond has \(m\) independent opportunities for a mismatch of cost \(J\), the difference of the even and odd weights divided by their sum is
+\[
+      \left(\frac{1-e^{-\beta J}}{1+e^{-\beta J}}\right)^m .
+\]
+Expand the two binomials. The endpoint bias vanishes as \(m\) grows at fixed temperature. Compare the effective bonds of Marcoux et al.\ \cite[eqs.~7--8]{Marcoux} under their assumption of lower-level locking. Independent opportunities along a chain would require separate justification for the recursive overlap here.
+
+The sum over smaller defects can itself favour one alignment. The count in \eqref{balance} applies again to the oriented functions produced by this sum. It leaves a strip at each gap and a summable family of long interactions. This step separates the thermal argument from ground-state stability under perturbations \cite{stable} and boundary discrepancy \cite[\S\S2, 4]{fluct}. We obtain no common perturbation radius over all ranges. The price in \eqref{size} counts distinct mismatches. The polynomial diameter bound for a removal gives neither a linear diameter estimate nor an area law.
+
+\paragraph{Other notions of order.}
+Van Enter and Miękisz \cite{VM} obtain nonperiodic components with long-range Thue--Morse interactions. For planar tilings, Koch and Radin \cite{Koch} give numerical evidence for order in the 16-tile model. Aristoff and Radin \cite{Aristoff} study a hard-core variant by Monte Carlo simulation. Sagi and Eisenberg \cite{Sagi} argue for quasi-long-range order using continuous phason variables and simulations. Theorem~\ref{plane} concerns a different, specially constructed rule. The question for the standard Ammann model remains separate.
+
+Gayral, Sablik and Taati \cite[Thms.~A, B and 27]{GST} give computability restrictions on sets of cooling limits, a planar realisation theorem for the uniform class and finite-temperature marker estimates on specified intervals. Gayral and Sablik \cite[Thm.~1]{sensitive} exhibit sensitivity of cooling limits to changes of the interaction. Here the phase information at unbounded scales is available at one fixed positive temperature.
+
+\paragraph{Why the hypotheses matter.}
+Mermin \cite{Mermin} and Richthammer \cite{Rich} study positional order and translation symmetry for particles moving in the plane under their respective potential assumptions. Our sites are fixed. The compatible finite grid quotients represent discrete translations and supply no connected on-site symmetry of the kind considered by Ioffe, Shlosman and Velenik \cite{ISV}. The planar Ising classification of Aizenman and Higuchi and the Potts and random-cluster results of Glazman and Manolescu \cite[\S1]{GM} use special couplings. Here each pair test depends on direction and compares two different overlap strips. The uniqueness implication of Lebowitz and Mazel \cite{LM} assumes Pirogov--Sinai hypotheses and uniqueness among translation-periodic states. We have neither a finite periodic reference family nor that uniqueness.
+
+\paragraph{Open questions.}
+The reference comes from a tail reading. Does fixing the exterior to a particular perfect \(z\) select \(\rho_z\) in growing boxes, as in the setting around Miękisz's Definition~7 \cite{survey}? The surface comparison alone gives no such convergence. Classification of other extremals, including possible interfaces, remains open. Diffraction for a given decoration, prescribed irrational wave vectors and continuum crystallisation also lie outside these lattice results.
+
+\section*{How this work was done}\phantomsection\label{method}
+\addcontentsline{toc}{section}{How this work was done}
+The language models named on the first page assisted with the construction, the estimates and the exposition. A deterministic computation imposes matching at every scale. Exact window counts and a sum over isolated defects control the induced interactions. Paired finite calculations use different representations of windows, signal paths and filled regions. The infinite-volume conclusions follow analytically from the moment bounds, the tail readings and exchange of finite disagreement components.

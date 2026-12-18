@@ -1,0 +1,115 @@
+\section{Reading a perfect configuration at infinity}\label{equilibrium}
+
+What becomes of a bond that has still not been charged to a removal at level \(j\)? For invariant laws we can bound the density of such survivors by taking the volume limit at fixed \(j\). The planar period argument will instead take \(j\) to infinity with the box. We need a surface estimate whose constant works for both limits.
+
+\subsection{A surface bound uniform in the depth}
+
+Let \(\E_L\) denote expectation in the physical torus law. In level-\(j\) units set
+\[
+ V_j=(L/b^j)^d,\qquad M_j=\sum_{F\subset E_j}m(F),\qquad
+ N_j=\sum_{F\subset E_j}n(F),
+\]
+where both sums range over components. The mark on \(N_j\) counts surviving bonds only.
+
+\begin{lem}[Surface estimate]\label{surface}
+For \(b^k\mid L\), \(L/b^k\ge N_{\min}\) and \(1\le j\le k\),
+\begin{equation}\label{tilt}
+ \log\E_L e^{a_j M_j+\kappa N_j}\le C_b(1+j)V_j+C_{b,\beta} L^{d-1}.
+\end{equation}
+Neither constant depends on \(j,k,L\).
+\end{lem}
+\begin{proof}
+Remove the common scalar of \eqref{weight} in numerator and denominator. In the numerator the tilt cancels exactly the allowance in \eqref{hard} when summing decorations at fixed ordinary packing. Partition the rescaled torus into unit boxes. Disjoint interiors give boundedly many corners per box. Each corner and letter costs \(O_b(1+j)\) bits and the complement determines the gap shapes. By \eqref{pure} and \eqref{tail} the deep and absolute tail sums cost \(O_b(V_j)\). Consequently
+\begin{equation}\label{upper}
+ \log\sum_{X_j}\mathrm{wt}_j(X_j)e^{a_j M_j+\kappa N_j}
+        \le C_b(1+j)V_j .
+\end{equation}
+
+For the denominator periodise a cube of side \(L\) cut from a perfect array. Follow this one history through its actual forward maps. Initially the gaps lie within a fixed width of the \(d\) seams. In the current units their width \(\omega_i\) obeys
+\[
+ \omega_{i+1}\le \omega_i/b+P_0+2,\qquad \omega_i\le \omega_0+(P_0+2)/(1-1/b)
+\]
+by \eqref{thin}, since grouping components adds no material. Distinct unit thickenings are disjoint and each nonempty one has volume bounded below by a positive constant. This pays for the floor \(M\) as well. On this history
+\[
+                        M_i\le C_b(L/b^i)^{d-1}.
+\]
+Write \(S_i=\sum_F\log w_i(F)\) for the sum of component log weights, with \(w_i(F)\) as in \eqref{weight}. At the bottom each seam failure and each omitted window has bounded cost, so \(S_0\ge-C_{b,\beta}L^{d-1}\). Every allowed factor is at most one by \eqref{hard}. Dropping the removed ones can only increase the log sum. Thus \eqref{coststep} gives
+\[
+ S_j\ge S_0-C_b\sum_{i<j}(1+\norm{f_i})M_{i+1}
+       \ge -C_{b,\beta} L^{d-1}.
+\]
+The geometric series converges in both dimensions, with \(\norm{f_0}\le\beta\delta\) and all later norms at most one. Including the deep and tail terms at \(j\ge1\) gives
+\begin{equation}\label{lower}
+ \log\sum_{X_j}\mathrm{wt}_j(X_j)\ge -C_b V_j-C_{b,\beta}L^{d-1}.
+\end{equation}
+This is the weight bound for one \emph{output}. Its weight includes the sum over small defects throughout the interior. Requiring that interior to remain empty of insertions would risk a loss proportional to volume. Combining \eqref{upper} and \eqref{lower} proves the lemma.
+\end{proof}
+
+For arbitrary sets \(\B_i\) of bins from the fixed partitions, Lemma~\ref{finite} with \(H=e^{\kappa N_k}\) now yields
+\begin{equation}\label{survivors}
+ \log\E_L\exp\left(\kappa N_k+
+             \kappa\sum_{i<k}\sum_{B\in\B_i}n_{i,B}\right)
+ \le C_b(1+k)V_k+C_{b,\beta} L^{d-1}+\sum_{i<k}|\B_i|p_i .
+\end{equation}
+Indeed expand each factor as \(1+I_{i,B}(e^{\kappa n_{i,B}}-1)\), bound the nonconstant part by the marked indicator and use \(\log(1+p_i)\le p_i\). This keeps the entire surviving charge alongside the selected removals.
+
+\paragraph{Changing the exterior.}
+For any infinite Gibbs law \(\xi\) and nonnegative test \(F\) of the periodised cube,
+\begin{equation}\label{outside}
+       \E_\xi F\le \exp(C_{b,\beta}L^{d-1})\,\E_L F .
+\end{equation}
+At fixed exterior only bounded terms within a fixed distance of the boundary differ. Comparing both the weights and their normalisations and averaging over exteriors proves the assertion. At fixed depth local tests in the interior agree with the unperiodised tests beyond a fixed margin.
+
+\begin{lem}[Regularity at large scales]\label{pressure}
+For any invariant Gibbs law in either dimension, fixed \(H_0<\infty\) and \(j\ge1\),
+\begin{equation}\label{residual}
+          \Prob\{\dist(0,E_j)\le H_0\}\le C_{b,H_0}(1+j)/a_j ,
+\end{equation}
+where distance is in level-\(j\) units.
+\end{lem}
+\begin{proof}
+Apply Jensen's inequality and \eqref{outside} to \eqref{tilt} at fixed \(j\). They give
+\(a_j\E_\xi M_j\le C_b(1+j)V_j+C_{b,\beta}L^{d-1}\) on the periodised cube. A separated net thickened by \(H_0+1\) bounds the fraction of original sites meeting the gap test by \(C_{H_0}M_j/V_j\). Its infinite-volume counterpart differs only in a boundary strip of fixed width and has expectation equal to the probability at zero by invariance. Let \(L\to\infty\) through multiples of \(b^j\). Both the strip fraction and \(L^{d-1}/V_j\) tend to zero.
+\end{proof}
+
+\subsection{A tail variable and the exclusion of periodic phases}
+
+\begin{prop}[Reference at infinity]\label{tailvar}
+There is a tail-measurable reading \(Z\) with values in \(X\), translation covariant on a set of full measure for every invariant Gibbs law. No fully periodic extremal Gibbs law exists in the stated temperature range in either dimension.
+\end{prop}
+\begin{proof}
+Since \(\sum_j(1+j)/a_j<\infty\), Lemma~\ref{pressure} and Borel--Cantelli give the following event of probability one. Around every fixed physical site and for each fixed integer margin, all sufficiently high levels are gap-free throughout that margin in current units. Use margins large enough to include the repair box, the block collar and the \(Wb\) isolation test.
+
+To predict a finite pattern, inflate the regular high-level patch at its actual positions down to the physical lattice without inserting anything. Locality of inflation contracts the required radius upwards by \(l\mapsto l/b+c_*\), so eventually a fixed margin suffices. Predictions from two consecutive sufficiently high levels agree. The lower of the two is regular throughout the required patch, no intervening repair there can have changed it, and its retained blocks regenerate it exactly. The predictions therefore stabilise on every finite set, consistently under restriction. They match everywhere, and the limiting \(Z\) commutes with translations. In particular the law of \(Z\) under any invariant Gibbs law is \(\mu\) by Proposition~\ref{freq}.
+
+We justify tail measurability on the same event. Change finitely many original sites. If the two spatial descriptions at one level differ within radius \(v\), their outputs differ only within radius
+\[
+                              v/b+10W
+\]
+at the next level, for the choices above. To see this, the capped search, repair box and shell cost \(O(r_0+R)\) old units, the neighbour test costs \(Wb\), and the projection and storage enlarge by at most \((P_0+O(c_0))b\) more. Increasing \(b\) makes the \(O(r_0+R)\) contribution less than \(b\). In particular the stored data undergo no remote change when two components merge or split. The initial radius includes the finite deletion collar. After sufficiently many steps the changed radius is below \(25W\).
+
+Choose such a level clean in the unedited array throughout a margin larger than \(Wb+10r_*+4R\) about the edit. All new gaps in the changed region form at most one component since \(\ell=100W\). It is small by the choice of \(M\) and isolated by the clean margin. If present, its rounded repair box contains the entire changed region, and the matching shell restores precisely the unedited array by uniqueness. If no gap is present, the same uniqueness for a matching change inside the small box forces equality already. The higher outputs coincide. Thus the good event is invariant under finite changes and the reading there is unchanged. Give it a fixed perfect value elsewhere. Overwriting any fixed finite set by fixed letters before reading gives the same function measurable outside that set, as required.
+
+An extremal Gibbs law has trivial tail, since conditioning on a nontrivial tail event and its complement preserves every finite Gibbs kernel. If such a law has \(d\) independent periods, its translation orbit is finite. The average over the orbit is an invariant Gibbs law. The good event then has probability one in each summand. Under the original extremal law \(Z\) is deterministic by tail triviality and inherits all its periods by covariance. This contradicts Proposition~\ref{freq}.
+\end{proof}
+
+\subsection{Conditioning the joint estimate}
+
+\begin{lem}[Selection]\label{select}
+In either dimension there is an invariant Gibbs law \(\nu\) with a disintegration
+\[
+                        \nu=\int_X \rho_z\,d\mu(z)
+\]
+such that for \(\mu\)-almost every \(z\), \(\rho_z\) is Gibbs, has \(Z=z\) almost surely and satisfies \eqref{bins} for all finite bin families.
+\end{lem}
+\begin{proof}
+Take a subsequential weak limit of the torus Gibbs laws, using the periodic extensions on each fixed finite set. Invariance passes to the limit and the DLR identities on cylinders pass because their kernels are local. Thus Proposition~\ref{tailvar} applies. Disintegrate over \(Z\). Conditional laws satisfy the same finite Gibbs kernels since \(Z\) is tail measurable, as is seen by testing each kernel identity also against an event of \(Z\). There are countably many cylinder identities to impose simultaneously.
+
+For fixed levels and bounded bins, insertion tests and charge counts are bounded cylinder functions. Only the small box and its finite-depth ancestry are needed for its charge. For fixed \(k\) above those levels, take \(H(X_k)\) in \eqref{withtest} to be a nonnegative cylinder test on the prediction from level \(k\), with a fixed default on an incomplete patch. First send \(L\) to infinity at fixed \(k\). Then send \(k\) to infinity, using stabilisation and bounded convergence. For
+\(Q_{\F}=\prod_{(j,B)\in\F} I_{j,B}e^{\kappa n_{j,B}}\) this gives
+\[
+               \E_\nu[H(Z)Q_{\F}]
+                  \le \E_\nu[H(Z)]\prod_{(j,B)\in\F}p_j .
+\]
+For any Borel \(D\subset X\), approximate \(\1_D\) in \(L^1(\mu)\) by its conditional expectations on the increasing finite coordinate boxes. These are nonnegative cylinder functions and converge in \(L^1\) since the coordinates generate the Borel field. The error on the left is bounded by this \(L^1\) error times \(\norm{Q_{\F}}\), finite at the fixed levels. Taking \(D\) to be the set where the conditional expectation exceeds the product gives the conditional inequality almost everywhere. Intersect the full-measure sets for the countably many finite families in the fixed partitions. This proves \eqref{bins} under the conditional laws.
+\end{proof}

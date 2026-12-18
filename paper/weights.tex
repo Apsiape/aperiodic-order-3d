@@ -1,0 +1,216 @@
+\section{Summing thermal defects}\label{weights}
+
+Write \(\mathrm{wt}_j\) for the unnormalised weight of \(X_j\) obtained by summing over all its microscopic predecessors. We may divide it by a common scalar at each step. A component \(F\) carries a count \(n(F)\) of the original failed bonds still represented in its data. At level zero each failed bond belongs to the component of its anchor. At projection put
+\[
+                          n(G)=\sum_{F\to G}n(F).
+\]
+A component removed by repair drops out of this sum. Charges of distinct components are disjoint and \eqref{thin} keeps every surviving gap point beneath its successor in physical coordinates. We reserve part of the bond cost for probability estimates after summation.
+
+\subsection{The weight bounds}
+
+Use the constants
+\begin{equation}\label{constants}
+   a_j=A\beta\gamma^j,\qquad \gamma=2^{1/4},\qquad
+   \lambda_j=\epsilon a_j,\qquad \kappa=\beta/4.
+\end{equation}
+A deep centre is an ordinary cell centre at distance greater than \(W+5\) from the gaps. Its window is indexed by offsets on its own unit grid. Write \(f_j(x)\) for a single translated function of this radius-\(W\) window evaluated at \(x\). In addition to component factors \(w_j(F)\) we use a sum of functions \(\psi_U\) on fixed connected spatial supports \(U\), called the tail. Include in each support every position its formula can read, with paths connecting the positions. Distinct indices may have the same support. Let \(s(U)\ge1\) be the minimum number of unit sup balls covering it. The support is specified before evaluating the packing. For instance, a formula can contain an indicator for a particular arrangement of cells there. Take absolute suprema over local data, with invalid local tests returning zero. A term may read one entry inside a long gap. Its formula must then use only that entry and its other specified reads. Validity and total charge of the entire component belong exclusively to the component factors. All lists and rules are covariant under translations of the physical lattice.
+
+
+\begin{prop}[Weight representation]\label{induct}
+For sufficiently small positive \(A,\epsilon,\delta\) chosen in that order, and all sufficiently large \(\beta\), at each level \(j\) we have
+\begin{equation}\label{weight}
+  \mathrm{wt}_j(X_j)=
+      \left(\prod_F w_j(F)\right)
+      \exp\left(\sum_{x\ {\rm deep}} f_j(x)+\sum_U\psi_U(X_j)\right)
+\end{equation}
+up to the common scalar. Each factor tests only its own data and the ordinary collar of Lemma~\ref{inverse}, independently of distant decorations. It is positive exactly on allowed inputs. The deep function, tail and component factors satisfy
+\begin{align}
+ &\norm{f_0}\le\beta\delta,\qquad \norm{f_j}\le1\quad (j>0),\label{pure}\\
+ &\sup_y\sum_{U:\, U\cap B_1(y)\ne\varnothing}
+                 e^{\lambda_j s(U)}\norm{\psi_U}\le e^{-\lambda_j},\label{tail}\\
+ &\sum_{\text{decorations of }F}w_j(F)e^{\kappa n(F)}
+                    \le e^{-a_j m(F)}
+       \quad\text{at fixed shape and ordinary exterior}.\label{hard}
+\end{align}
+\end{prop}
+
+\begin{proof}
+We proceed by induction on the level, keeping the same constants on every torus.
+
+\paragraph{Numerical choices.}
+Use the parameters of Section~\ref{geo}. Put
+\[
+ J=(20Wb+100)^d,\quad
+ B=10^8 J^3\big(1+\log(1+|\A|)+d\log b\big),\quad c_*'=1/M.
+\]
+For \eqref{strip}, \eqref{one}, \eqref{coststep}, \eqref{hardnext} and the deletion bound below one may take \(C_b=B\). The estimates below give the smaller factors that enter this allowance. Take
+\[
+\begin{gathered}
+ A=c_*'/16,\quad \epsilon=(100J)^{-1},\quad
+ \delta=\min\{A/(100B),\,1/(2+2C_h)\},\\
+ \beta\ \ge\
+ \max\{1000B/A,\,(100+20\log B)/(\epsilon A)\}.
+\end{gathered}
+\]
+Here \(C_h\) is the discrepancy constant of Proposition~\ref{flow}, used only for the ground-state conclusion. Smaller positive choices in the indicated order also work. In particular \(\lambda_j\ge100+20\log B\) and \(1+j\le 8\gamma^j\) by the binomial inequality. Whenever \eqref{pure} is available at \(j\), these choices give
+\[
+ B(1+j+\norm{f_j})\le a_j/20,\qquad B^2 e^{-\lambda_j/2}<1/4 .
+\]
+Indeed the initial norm adds at most \(a_0/100\) after multiplication by \(B\), and at subsequent levels \(2+j\le16\gamma^j\).
+
+We prove the component assertion locally. Fix the shape and the ordinary collar, requiring the packing constraints there. Bound the sum over records passing the component tests even if no filling has been specified far away. In particular, no extension outside the collar enters the value of a positive factor. In taking norms of local functions we use all possible local records with the stated key conventions, assigning zero on a failed local test. All supports below are closed sets fixed independently of the configuration. On a fixed torus the initial data, label choices and all subsequent lists are finite or countable.
+
+\paragraph{Initialisation.}
+Use \(f_0=-\beta u\) and empty tail. Restore the deleted cells as in Lemma~\ref{inverse}. Give \(F\) the weight
+\[
+ \1_{\rm valid}\exp\!\left(-\beta n(F)-\beta\sum_{x\in D_F}u_x\right)
+\]
+where \(D_F\) consists of the deleted centres and the nondeep surviving centres assigned to \(F\). Use the cell centred at \(x+(1/2,\ldots,1/2)\) for the original spin at \(x\). Each exceptional centre is within \(W+6\) of a unique component, and its table fits within the \(4W\) collar. The ordinary bonds away from the deletions cost zero. Thus the representation holds exactly. Each failure accounts for at most \(7^d\) units of thickened volume and every component contains at least one failure, so
+\begin{equation}\label{bottom}
+                       n(F)\ge c_*' m(F).
+\end{equation}
+Indeed the deleted cells for one anchor occupy a cube of side five. A unit net on \(F\) bounds \(|D_F|\) by \((2W+20)^dm(F)\). Each deleted site costs at most \(\log|\A|+d\log 2\) in log multiplicity including the flags. Thus the marked sum is at most
+\[
+ \exp\{[-3\beta c_*'/4+B(1+\beta\delta)]m(F)\}\le e^{-a_0m(F)} .
+\]
+Only this estimate and subsequent inequalities use the mark. Every logarithm defining a new potential uses the unmarked activities.
+
+\paragraph{One insertion.}
+Fix a residual child \(Y=Y_j\). For a possible insertion \(i\) let \(n_i\) be its count and \(z_i(Y)\) its component weight times the exponential of the change in the deep sum in \eqref{weight}. Include a zero-one test of admissibility. Label \(i\) also by all ordinary data needed in the box and the bounded collar for this computation, requiring agreement with \(Y\). Thus a given insertion in \(Y\) has just one matching label. The test for absence of gaps farther out reads no additional ordinary letters. With \(Q\) any unit box in current coordinates,
+\begin{equation}\label{one}
+ \sum_{i:\,{\rm anchor}(i)\in Q} \sup_Y|z_i(Y)|\,e^{\kappa n_i}
+            \le \exp\{-a_j+C_b(1+j+\norm{f_j})\}\le e^{-a_j/2}.
+\end{equation}
+Here is the count with the supremum in this order. Use the ball of radius \(2b\) about the anchor for both ordinary lists, before and after repair, recording cells by their corners. In this ball the gap of the pre-repair list is determined by its complement near the anchor. Require exactly the named gap there with its exact canonical anchor and no other local gap. The tower of older entries attached to this gap is the decoration being summed. The pre-repair test uses at most \(4W\) beyond the component. All centres whose deep status or window might change lie within \(3r_0+2W+20<b/2\) of the anchor. For those centres the window and the test of deep status require at most \(W+8\) more. Hence the two lists fix the change of deep sum, even when the grids in the overwritten region are different. The only additional test is that the residual array have no gap within \(Wb\) of the insertion gap. It is an indicator, read from coverage by ordinary cells, independent of the decoration.
+
+The anchor has at most \(b^{jd}\) choices in the half-open bin. Each list fits in \(J\) unit boxes, with \(2^d\) slots per box as in \eqref{strip}. Their combined log count with the anchor is at most
+\[
+ jd\log b+2^{d+1}J[\log(1+|\A|)+jd\log b].
+\]
+The two deep sums together have at most \(2^{d+1}J\) affected terms. At fixed lists the weight of the inserted component is fixed by its decoration and collar, so taking a supremum over residual arrays leaves only the stated exponential cost and the indicator bounded by one. Now sum decorations using \eqref{hard} and \(m\ge1\). Even allowing \(J\) bins for anchors adds at most \(\log J\) to the displayed count. These bounds prove \eqref{one}, including its last inequality.
+
+\paragraph{What has to be integrated.}
+By Lemma~\ref{inverse} the array \(Y_S\) with a compatible family \(S\) inserted runs exactly over the predecessors of the given parent. The component factors left in \(Y\) do not change and the altered deep sums are additive over the boxes. Factoring out \(\mathrm{wt}_j(Y)\) leaves
+\begin{align}
+ \mathcal Z(Y)&=\sum_{S\ {\rm compatible}}
+       \prod_{i\in S}z_i(Y)\prod_U(1+H_U(S)),\label{gas}\\
+ H_U(S)&=\exp\{\psi_U(Y_S)-\psi_U(Y)\}-1 .\nonumber
+\end{align}
+A tail function seeing several insertions enters just once. We bound \(\log\mathcal Z\) in two steps.
+
+\paragraph{Connected selections.}
+Select factors \(H_U\) in the product as well as the insertions. Give an insertion a support ball of radius \(3Wb\) about its anchor containing its tests, changes and exclusion region. Retain the original support for each selected tail term. Use contact of unit-buffered supports, so that all incompatibilities and dependencies are contacts. A selected tail term with no changing insertion vanishes. Each connected component of a selection has a local weight bounded by the product of the primitive majorants
+\[
+       u_i=\sup_Y|z_i(Y)|,\qquad u_U=4\norm{\psi_U}.
+\]
+The second bound follows from \eqref{tail} and the mean value theorem. Each selected tail index enters once, regardless of the number of incident insertions. A component includes the internal compatibility tests. Between disconnected components the weight factors exactly. Consequently \eqref{gas} is a hard-core gas of connected selections, or polymers, incompatible on contact, including self-contact.
+
+More explicitly, keep the full list of candidate insertions with inadmissible activities set to zero. In a connected selection compute each difference using just the compatible insertions of that selection. Every insertion that could change an entry of \(U\) touches it. Incompatible insertion pairs also touch since their anchors are within \(Wb+2r_0\). Thus for nonzero choices the differences agree with those in the entire selection, and the decomposition into contact components has a unique inverse by union. For impossible local substitutions set the polymer weight to zero. This gives fixed formulas with absolute bounds on local records. For a tail term, \(|e^t-1|\le |t|e^{|t|}\) with \(|t|\le2\norm{\psi_U}\le2e^{-\lambda_j}\) gives the factor four.
+
+Let \(s_\alpha\) be the covering number of a primitive before buffering. For an insertion \(s_i\le(6Wb+3)^d<J\). A ball of radius three can be covered by \(7^d\) unit balls. The sum of \(u_\alpha e^{\lambda_j s_\alpha/2}\) for unbuffered supports meeting such a ball is bounded by
+\[
+ q_j=7^d(J+4)e^{-\lambda_j}.
+\]
+Indeed each unit ball sees at most \(J\) bins of insertion anchors, each contributing at most \(\exp(-a_j/2+\lambda_j J/2)\le e^{-\lambda_j}\). Tail terms cost at most \(4e^{-\lambda_j}\) per unit ball by \eqref{tail}. Contact means distance at most two between original supports. A cover of a support by \(s\) unit balls thus bounds its entire contact sum by \(s q_j\). The same estimate applies at a union with \(s\) equal to the sum of constituent sizes. In particular \(2q_j<1\).
+
+For clarity put \(\lambda=\lambda_j\). Root a connected selection at a specified object. Sum over spanning trees, allowing repeated descendants to enlarge the bound. The recursion for depth at most \(d+1\) is bounded by
+\begin{equation}\label{tree}
+ T_\alpha^{(d+1)}
+ =u_\alpha e^{\lambda s_\alpha/3}
+      \exp\left(\sum_{\alpha'\sim\alpha}T_{\alpha'}^{(d)}\right)
+ \le u_\alpha e^{\lambda s_\alpha/3+s_\alpha},
+\end{equation}
+starting with the root alone. Ordering the children and dividing by their factorial counts every tree on distinct labels. For the inequality, \(e^{s_{\alpha'}}\) fits between the exponents \(\lambda/3\) and \(\lambda/2\), and \(q_j s_\alpha\le s_\alpha\). Monotone convergence removes the depth bound. Thus the sum of polymer majorants with exponent \(\lambda/3\) on the total primitive size, rooted at any primitive meeting a fixed radius-three ball before buffering, is at most \(q_j\). This overcounts any polymer with more than one possible root. In particular contact against an external polymer of total primitive size \(s\) costs at most \(s q_j\).
+
+\paragraph{The logarithm.}
+For an ordered tuple of \(k\) polymer occurrences the logarithm has coefficient \(1/k!\) times the alternating sum over connected spanning subgraphs of the incompatibility graph, with sign \((-1)^{|E|}\). This follows by expanding the pairwise factors \(1-\1_{\rm incompatible}\) and grouping graphs into their connected components in the exponential series. Repetitions of polymers are allowed. The absolute alternating sum is bounded by the number of spanning trees, the hard-core tree bound \cite[\S4.1]{FP}. Indeed give the edges distinct priorities and group connected graphs by their minimum spanning tree. With the tree fixed, an extra edge is optional precisely when it comes later than all edges on its tree path. The sum over subsets of optional edges has magnitude at most one.
+
+Root at an occurrence meeting the test ball. The \(k\) choices leave the factorial \((k-1)!\) for the other occurrences. Apply \eqref{tree} now to polymers with sizes equal to their total primitive sizes, retaining exponent \(\lambda/4\) instead of \(\lambda/3\). In detail, if \(v_P\) is the product majorant of a polymer \(P\) and \(s_P\) its total size, even after multiplying each activity by a scalar of modulus at most two the rooted sum is at most
+\[
+ 2v_P e^{(\lambda/4+1)s_P}\le 2v_P e^{\lambda s_P/3}.
+\]
+For the induction the sum of the latter bounds over contact neighbours is at most \(2q_j s_P\le s_P\). The factorial for labelled descendants is exactly the exponential recursion, since partitioning the remaining labels into unordered branches gives the multinomial coefficient divided by the factorial of the number of branches. This counts labelled occurrences even for coincident polymer types. The local rooted sum is therefore at most \(2q_j\). This proves absolute convergence with slack. For finite truncations the graph identity holds as a power series near zero in the scalar. Exponentiating the convergent series gives the polynomial throughout the open disk of radius two by analyticity. For the real scalar one this is the real logarithm by positivity of \(\mathcal Z\). Increase the finite lists to the full lists. The rooted bound summed over a finite cover of the torus dominates the logarithms, and \eqref{tail} gives absolute convergence of the original products for every insertion set. This justifies the limit.
+
+Take the union of closed unit buffers as support. It is connected by contact and covers every read. Each old unit ball enlarges to radius two, coverable by \(3^d\) unit balls. Hence \(s(U)\le 3^d\sum s_P\) and \(3^d/C_2<1/4\). For assignment of terms, start with the insertion anchors, sharing the coefficient equally among all occurrences in a cluster. Inherited tails already carry roots. Every nonzero new polymer has an insertion, and the original tail at zero is empty. This gives covariant roots in the supports with no increase in the absolute bounds. Adding the old tail to the logarithm yields \(\phi_U\) with local weighted norm at most \(2q_j+e^{-\lambda_j}\). In particular
+\begin{equation}\label{lognorm}
+ \sup_y \sum_{U:\,U\cap B_1(y)\ne\varnothing}
+       e^{\lambda_j s(U)/C_2}\norm{\phi_U}\le 2q_j+e^{-\lambda_j}\le B e^{-\lambda_j/2}.
+\end{equation}
+All supports include their reads. Conditions on the packing enter as local indicators. No test asks whether an observed patch extends to a full array.
+
+\paragraph{Returning to parent units.}
+Evaluate each \(\phi_U\) on the unique residual child. An insertion label includes all overwritten data. For a queried position in an inserted box the substitution therefore uses its label and elsewhere it uses the residual entry. The compatibility indicators and the gap search are already inside the insertion support. For each residual query the read algorithm in Lemma~\ref{inverse} uses at most \(c_0\) parent units, even for an old key deep inside a winding gap. It never tests a whole component. The composed formula has support \(U'=(U/b)^{+c_0}\) and no greater sup norm. Carry its root to the rescaled position.
+
+For \(s=s(U)\), take a minimum unit-ball cover. Its intersection graph is connected since \(U\) is connected and every ball meets it. Traversing a spanning tree twice between centres costs at most \(4s\) in length on the torus. Sampling from the initial point at intervals \(b/2\) uses at most \(1+8s/b\) points. After rescaling, balls of radius \(c_0+2\) there cover \(U'\). Consequently
+\[
+ s'=s(U')\le (2c_0+8)^d(1+8s/b)\le D_1(1+s/b).
+\]
+Also \(\diam U'\le2s/b+2c_0\) by a simple path in the cover. If \(\diam U'>W/4\) then \(s\ge bW/20\) and \(s'+2\le(2D_1+2)s/b\). Our choice of \(b\), made before \(\epsilon\), gives
+\[
+             \lambda_{j+1}(s'+2)\le\lambda_j s/(2C_2).
+\]
+If \(U'\) meets a fixed parent unit ball, \(U\) meets the child ball of radius \(b(c_0+1)\) with corresponding centre. A cover by at most \(J\) unit balls and \eqref{lognorm} bound the outgoing weighted norm of these long terms by
+\[
+ J(2q_j+e^{-\lambda_j})e^{-2\lambda_{j+1}}\le e^{-\lambda_{j+1}}.
+\]
+These terms alone form the new tail. This argument also covers supports wrapping around a torus. A short support has diameter at most \(W/4\) and lies in a single local lift around its root for every period considered here.
+
+Assign a short term to the parent cell containing its root, or to the gap containing it, using the half-open convention. If the centre is deep, the whole support is within \(1+W/4\) of that centre, where the grid is ordinary and no decoration is present since \(D+1+1+W/4<W+5\). The local key values including absent cells are determined by the ordinary radius-\(W\) window. All cell corners differ by integer physical translations. The lists, the lifts relative to a corner and the rule assigning roots are carried into one another by these translations. Thus for this torus there is a single function \(g_j\) of the window, using zero for inconsistent windows. Absolute summation over roots in one cell costs at most \(J(2q_j+e^{-\lambda_j})\), so
+\begin{equation}\label{g}
+                            \norm{g_j}\le J(2q_j+e^{-\lambda_j})\le B e^{-\lambda_j/2}.
+\end{equation}
+If the root is in a gap or a nondeep cell, assign it to the unique nearby \(G\). Its distance to \(G\) is at most \(W+6\). All these roots above one unit net point of \(G\) lie within \(W+7\) parent units. In child units at most \(J\) unit balls cover this set. Hence the assigned sum \(T_G\) satisfies
+\[
+ |T_G|\le J(2q_j+e^{-\lambda_j})m(G)\le m(G).
+\]
+Determination of the assignment and all reads use at most \(2W+20<4W\) from \(G\).
+
+\paragraph{Cancellation and the exact component factor.}
+Write \(V\) for the parent volume. The union of deep parent cells consists of complete inflated blocks in the residual child. Indeed their collar is regular through the radius needed to recover the child block and its radius-\(W\) neighbourhood, by \eqref{thin} and \(1+W/b+c_*<W+5\). Each of the \(b^d\) child centres is deep. The prescribed \(f_j\) sums to \(c_j=b^d\bar f_j\) there by \eqref{balance}. This use of balance needs no extension beyond the local matching patch.
+
+For \(G\) let \(A_G\) be the union of its missing half-open region and all nondeep parent cells assigned to it. Together with the deep cells these sets partition the torus up to the face convention. Put
+\[
+ D_G=\sum_{\substack{x\ {\rm deep\ in}\ Y\\x/b\in A_G}} f_j(x)
+                        -c_j\vol(A_G).
+\]
+The old deep sum is exactly \(c_j V+\sum_G D_G\), since a child centre over a deep parent belongs to its known block. Divide the total weight by \(e^{c_j V}\), a common scalar even when the number of retained cells changes. Each \(A_G\) lies in \(G^{+(W+6)}\). Covering from the net bounds both \(b^d\vol(A_G)\) and the number of child centres above it by \(Jm(G)\), using disjoint unit interiors for the latter. Since \(|c_j|\le b^d\norm{f_j}\), this gives
+\[
+ |D_G|\le2J\norm{f_j}m(G).
+\]
+Testing membership of \(A_G\) needs at most \(2W+14\) from \(G\). Reading the child window and checking its deep status require at most \(c_0+(W+8)/b\) beyond the rescaled centre. All reads fit the \(4W\) collar.
+
+Define \(f_{j+1}=g_j\), which satisfies \eqref{pure}. On a passing component test define
+\[
+       w_{j+1}(G)=e^{T_G+D_G}\prod_{F\to G} w_j(F)
+\]
+and put zero otherwise. The product is positive on all admitted records by induction. Lemma~\ref{inverse}, \eqref{gas} and the preceding partition of each exponential give \eqref{weight} exactly. In particular the difference of logs on an allowed history is \(T_G+D_G\), of either sign. The last two absolute estimates give
+\begin{equation}\label{coststep}
+ \left|\log w_{j+1}(G)-\sum_{F\to G}\log w_j(F)\right|
+               \le C_b(1+\norm{f_j})m(G).
+\end{equation}
+For the local sum at fixed shape and ordinary collar, choose the ordinary lists in \eqref{strip} first. The child shapes and their requisite ordinary collars are fixed. Each remaining decoration consists of one set of old keys per child. The record rule is injective into this product, since all old keys are retained. Bound \(T_G+D_G\) absolutely \emph{before} summing and discard any joint restrictions beyond the individual child tests. Thus the product of the local sums in \eqref{hard} is an upper bound even if a discarded restriction involved several children. The exponent from \eqref{strip} plus \(1+2J\norm{f_j}\) per unit mass is at most \(B(1+j+\norm{f_j})\). Additivity of the mark gives
+\begin{equation}\label{hardnext}
+ \sum_{\mathrm{decorations}} w_{j+1}(G)e^{\kappa n(G)}
+ \le e^{C_b(1+j+\norm{f_j})m(G)}
+       \sup_{\mathrm{strips}}\exp\left(-a_j\sum_{F\to G}m(F)\right).
+\end{equation}
+The supremum is over admissible strip and missing-region choices. By \eqref{shrink} the margin over the required exponent is
+\((5/3-\gamma)a_jm(G)\). Since \(5/3-\gamma>1/20\), it absorbs the first factor by the numerical choices above. This proves the induction.
+\end{proof}
+
+\subsection{Joint probabilities under the actual weights}
+
+\begin{lem}[Insertion estimate with a higher-level test]\label{finite}
+On the tori above, for a finite family of distinct bin indices \(\F\) below level \(k\) and any nonnegative function \(H\) of \(X_k\),
+\begin{equation}\label{withtest}
+ \E\left[ H(X_k)\prod_{(j,B)\in\F} I_{j,B} e^{\kappa n_{j,B}}\right]
+                   \le \E H(X_k)\prod_{(j,B)\in\F}p_j .
+\end{equation}
+\end{lem}
+\begin{proof}
+Condition on \(X_{j+1}\), hence on \(Y\). In the law \eqref{gas} deletion of a specified family \(\mathcal D\) of present insertion labels is admissible and injective on sets containing that family. Write \(d'=|\mathcal D|\). Only tail terms meeting a changed box can affect the ratio of the two tail weights. Each changed box fits in \(J\) unit balls, and both evaluations of each affected term cost at most its norm. By \eqref{tail} the logarithm of the ratio is at most \(2Jd'e^{-\lambda_j}\). The remaining ratio is the product of the deleted activities. Sum the image weights against the original denominator, multiply by the deleted marks and sum labels in the requested distinct bins. There is at most one anchor per bin. Equation~\eqref{one} bounds the conditional moment by
+\[
+                   (e^{C_b e^{-\lambda_j}}e^{-a_j/2})^{d'}\le p_j^{d'}.
+\]
+For several levels start with the \emph{lowest} requested level. All higher indices and \(H\) are functions of the next decorated parent. Take them outside the conditional expectation and iterate. In particular, earlier removals inside a later region have already contributed their unmarked sums to the actual law. Their charges have left its component weights.
+\end{proof}

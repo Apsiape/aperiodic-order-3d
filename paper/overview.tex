@@ -1,0 +1,78 @@
+\section{How to count a defect}\label{overview}
+
+Durand, Romashchenko and Shen \cite[\S\S9--10]{DRS} developed methods for repairing sparse errors in tilings. Gayral and Sablik \cite[Thm.~7.9]{noisy} proved stability for a noisy enhanced Robinson tiling in the Besicovitch metric. For a Gibbs law we must derive the statistics of the defects from the same interaction that enforces the tiling.
+
+A patch may have the wrong alignment over a large volume while paying for relatively few failed bonds. There are two problems with counting just those bonds. Even if \(m\) failures confine the patch to a box of polynomial diameter in \(m\), listing arbitrary positions in that box can cost \(\exp(O(m\log m))\). And two alignments with the same energy can acquire different free energies from the many smaller defects that fit inside them. An arbitrarily weak preference per unit volume could exceed the entire cost of changing alignment.
+
+\subsection{Equal counts across block boundaries}
+
+In dimension \(d=2\) or \(3\) the rule forces a recognisable division into \(d\)-cubes of side \(b\). Each cube represents a letter of the same rule. The configuration itself determines the origin of this grid. A sufficiently isolated hole can be repaired, after which the division can be read through the repair.
+
+The crucial requirement is on the \emph{contents} of a cube. Fix a window radius \(W\) chosen before \(b\). In any locally correct inflation from parent to child, for every real function \(f\) on oriented radius-\(W\) windows,
+\begin{equation}\label{balance}
+ \sum_{x\text{ in one child block}} f\big((\sigma_{x+y})_{y\in B_W}\big)
+      = b^d\bar f .
+\end{equation}
+The number \(\bar f\) is independent of the parent letter and its neighbours. A window centred on the last site can see into the next block. Even such windows enter the sum. The identity is local, so it works in the interior of a finite matching patch that might have no global extension.
+
+Think of a bit carried by a pulse on one of several parallel lines. The pulse position transmits the bit across the block. A small window seeing the pulse must be unable to tell which line it is on, even statistically from the surrounding alignment marks. Section~\ref{construction} arranges this for a whole computation and for signals on all \(2d\) faces. After summing small defects, the effective local preference is another function \(f\). Equation~\eqref{balance} makes its bulk sum constant again.
+
+\subsection{Counting after the smaller defects have been summed}
+
+At level \(j\), lengths are in units of \(b^j\) original spacings. We remove a small isolated component by filling its box. Any component left over goes to the next level with a record of its contents near the gap. Reversing a removal inserts exactly the data that were overwritten. Each failed bond travels with a single component until removal. Figure~\ref{fig:scales} illustrates why the spatial regions can overlap while the charges remain disjoint.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \x/\name in {0/{Before repair},4.85/{Residual array},9.7/{Next level}}{
+ \begin{scope}[shift={(\x,0)}]
+ \draw[black!45,thin] (0,0) rectangle (4.05,2.44);
+ \node at (2.025,2.91) {\name};
+ \end{scope}}
+\foreach \x in {0,4.85}{
+ \begin{scope}[shift={(\x,0)}]
+ \draw[sea,thick,dashed,rounded corners=3pt] (.38,.37) rectangle (3.67,2.07);
+ \foreach \a/\b in {.76/1.29,.9/1.46,3.13/1.05,3.27/1.24}{
+ \fill[sea] (\a-.065,\b-.065) rectangle (\a+.065,\b+.065);}
+ \end{scope}}
+\draw[rust,thick] (1.67,.86) rectangle (2.38,1.57);
+\fill[rust] (2.025,1.215) circle (2.5pt);
+\draw[->,thick] (4.17,1.22)--(4.73,1.22);
+\draw[->,thick] (9.02,1.22)--(9.58,1.22);
+\begin{scope}[shift={(9.7,0)}]
+ \begin{scope}[shift={(.225,.02)}]
+ \draw[step=.6,black!18,thin] (0,0) grid (3.6,2.4);
+ \end{scope}
+ \filldraw[fill=sea!12,draw=sea,thick,rounded corners=3pt] (1.07,.61) rectangle (2.98,1.83);
+ \node[sea] at (2.025,1.22) {\(n=4\)};
+\end{scope}
+\node[rust] at (2.025,-.48) {Remove one charge};
+\node[sea] at (6.875,-.48) {Carry four charges};
+\node[sea] at (11.725,-.48) {One component};
+\end{tikzpicture}
+\caption{Section through two scales. The central defect is isolated. The pairs on the left and right survive by having close neighbours. Their later covering region (dashed) can include the first repair. Only the four surviving charges enter the new component. Distances are schematic.}\label{fig:scales}
+\end{figure}
+
+For a precise statement, fix at each level a partition into half-open cubes \(B\) of side \(b^j\) in original coordinates. An index \((j,B)\) is occupied if a component removed then has its anchor in \(B\). Write \(I_{j,B}\) for its indicator and \(n_{j,B}\) for its number of original mismatches, zero when empty. The separation rule allows at most one anchor per bin. All these variables are local at a fixed level. The choice of bins is for counting only.
+
+\begin{thm}[Joint defect estimates]\label{joint}
+For the tracking states in Theorems~\ref{plane} and~\ref{main} there are \(b>2\), \(A>0\) and \(K<\infty\) such that, with \(\gamma=2^{1/4}\) and \(\kappa=\beta/4\), every finite set \(\F\) of distinct indices satisfies
+\begin{equation}\label{bins}
+ \E_{\rho_z}\prod_{(j,B)\in\F} I_{j,B}e^{\kappa n_{j,B}}
+ \le\prod_{(j,B)\in\F}p_j,\qquad p_j=2\exp(-A\beta\gamma^j/2).
+\end{equation}
+Almost surely every mismatch is charged once. Each occupied bin has \(n_{j,B}\ge K^{-1}(5/3)^j\). Balls of radius \(K b^j\) about the occupied bin centres contain the respective charges and together cover all errors. In particular the diameter of a single such ball is at most \(C n_{j,B}^{\log_{5/3} b}\). For any finite set \(S\) of distinct bonds,
+\begin{equation}\label{bonds}
+ \rho_z\{\text{every bond in }S\text{ mismatches}\}\le e^{-\beta |S|/8}.
+\end{equation}
+For two independent samples from \(\rho_z\), let \(D\) be the union of their error sets relative to \(z\). Put \(\theta=\log_b\gamma\). Uniformly in \(x\) and \(s\ge1\),
+\begin{equation}\label{connect}
+ \Prob\{x\text{ reaches distance at least }s\text{ in }D\text{ by range-}r\text{ steps}\}
+       \le C\exp(-c\beta s^\theta).
+\end{equation}
+\end{thm}
+
+The polynomial bound concerns one removal. For a chain of touching balls the relevant estimate is \eqref{connect}. The bins in \eqref{bins} come from one partition per level. Multiplying tests that count the same insertion twice would change the estimate.
+
+\paragraph{From counting to phases.}
+The sum over insertions is taken in the actual Gibbs weights. It produces local terms handled by \eqref{balance} and a small remainder controlled by a connected expansion. The estimate \eqref{bins} also holds with a test on the array at any higher level. This extra freedom lets us condition on a perfect reference read from arbitrarily high levels. A second argument, applicable to every invariant Gibbs law, shows that such a reference exists almost surely and survives finite changes. This excludes full periodicity by a finite-orbit argument. Section~\ref{period} uses a different reading for a planar law with just one period.

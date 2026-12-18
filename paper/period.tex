@@ -1,0 +1,100 @@
+\section{Excluding a single period in the plane}\label{period}
+
+In this section only take \(d=2\). Suppose a Gibbs law has a period \(p\). Its translation orbit could still be infinite, so the averaging argument of Proposition~\ref{tailvar} need not apply. We will recover just one grid residue along rays transverse to \(p\). A single such residue, at a suitable scale, is enough to contradict extremality.
+
+\subsection{Counting obstructions near a line}
+
+Fix \(p\in\Z^2\setminus\{0\}\), the real line \(D=\R p\), and a reading depth \(k\ge1\). At a \emph{physical} lattice site \(x\) write \(d_D(x)=\dist(x,D)\). Call \(x\) bad if
+\[
+                  \dist(x/b^k,E_k)\le3 .
+\]
+At a good site record the lower corner of its covering level-\(k\) cell in physical units modulo \(b^k\Z^2\). The mesh makes this an integer residue. Good star neighbours have identical residues by the local alignment in Section~\ref{geo}.
+
+Let \(A(x)\) be the event that \(x\) starts a bad star path reaching sup distance at least \(\lceil d_D(x)/2\rceil\) from \(x\). Threshold zero requires just badness at \(x\). Stop on the first hit, making this a cylinder event for each fixed \(x,k\). For a torus take \(d_D(x)\) from the representative in the centred half-open square, and use torus distance along the path.
+
+\begin{lem}[Obstructions in a square]\label{line}
+Fix a sufficiently large even \(N\) and take \(L=N b^J\), \(J>k\). Under any infinite Gibbs law \(\xi\), restrict to the centred \(L\)-square and periodise. Then
+\begin{equation}\label{linetest}
+ \E_\xi\sum_{x\in B_{\lfloor L/4\rfloor}}\1_{\{A(x)\ {\rm on\ torus}\}}
+             \le C_{b,\beta,k,p,N}L .
+\end{equation}
+\end{lem}
+\begin{proof}
+Any two gap points witnessing badness at successive sites are at most \(6+b^{-k}<\ell\) apart in level-\(k\) units. Thus all witnesses along the path, including alternative choices, belong to one component \(F\) of \(E_k\). A unit net thickened by four covers the relevant sites. Their number for this \(F\) is at most
+\[
+                  C b^{2k}m(F)\le C_k n(F),
+\]
+by the induction in \eqref{size}, which applies equally to components before removal.
+
+Follow \(F\) to depth \(J\). If it survives, its charge is included in \(N_J\). If instead it ends in a removal at depth \(i\in[k,J)\), every point of \(F\) in physical coordinates stays beneath its descendants up to this removal by \eqref{thin}. All assigned sites, including the entire witnessing path, are within torus distance \(C_0 b^i\) of that removal bin's centre. The fixed constant \(C_0\) covers the small component, the badness margin and the bin offset. Hence
+\[
+             d_D(x)/2\le 2C_0 b^i .
+\]
+Take \(N_{\min}>16C_0\) and \(N\ge N_{\min}\). For central \(x\) the close lift of this bin centre lies in the centred square. It has ordinary distance at most \(C_0 b^i\) from \(x\), so it lies within \(5C_0 b^i\) of \(D\). This accounts also for paths tested with periodic boundaries.
+
+Let \(\B_i\) comprise the bins whose centres meet that last condition, for \(k\le i<J\). Thickening the line segment by one more bin width gives
+\(|\B_i|\le C_{b,p}(1+L/b^i)\). Define the finite-square charge
+\[
+                     U=N_J+\sum_{k\le i<J}\sum_{B\in\B_i}n_{i,B}.
+\]
+The number of successful central tests is at most \(C_k U\). Indeed distinct contributing components at level \(k\) have disjoint charges, even when several later merge. Each merger adds the charges just once. Using \eqref{survivors} at depth \(J\), with empty selections below \(k\), and \eqref{outside}, we obtain
+\begin{align*}
+ \kappa\E_\xi U
+ &\le \log\E_\xi e^{\kappa U}\\
+ &\le C_b(1+J)N^2+C_{b,\beta}L
+            +C_{b,p}\sum_{i=k}^{J-1}(1+L/b^i)p_i
+ \le C_{b,\beta,p,N}L .
+\end{align*}
+Here \(V_J=N^2\) and \(\sum_i p_i<\infty\). The boundary cost enters the logarithm of a moment. Applying the density ratio directly to a first moment would lose an exponential in \(L\). This proves \eqref{linetest}.
+\end{proof}
+
+The estimate concerns a count of obstructed sites. It puts no bound on the total size of all infinite components meeting a given segment. Its constant may depend on the fixed reading depth.
+
+\begin{cor}[Transverse summability]\label{transverse}
+If \(T_p\xi=\xi\) and \(q\) is a signed coordinate unit vector independent of \(p\), then for the infinite-lattice tests
+\begin{equation}\label{ray}
+                       \sum_{n\in\Z}\xi(A(nq))<\infty .
+\end{equation}
+\end{cor}
+\begin{proof}
+Hold \(a\) fixed and use
+\[
+       x=mp+nq,\qquad |n|\le a,\quad
+       |m|\le m_L=\lfloor L/(16\norm p)\rfloor .
+\]
+These sites are distinct even for nonprimitive \(p\), and central for large \(L\). The threshold depends only on \(n\). For fixed \(a,k\) their tests have uniformly bounded radii, so for large \(J\) each agrees with the test in the infinite system. Invariance under \(T_p\) makes the probabilities constant in \(m\). Thus
+\[
+       (2m_L+1)\sum_{|n|\le a}\xi(A(nq))\le C_{b,\beta,k,p,N} L .
+\]
+Divide before increasing \(a\). The resulting bound is uniform in \(a\), proving \eqref{ray}. Apply the same argument to each translate of \(\xi\), which retains period \(p\). By Borel--Cantelli, simultaneously on all parallel lattice rays only finitely many sites can lie on infinite bad components.
+\end{proof}
+
+\subsection{Continuing the residue through finite obstacles}
+
+Use the star graph for this entire step. For a finite bad component \(C\), its hull \(H(C)\) consists of \(C\) and all finite components of its complement. Outside a large square the graph is connected, so the hull is finite and has a unique connected exterior.
+
+\begin{lem}[Hulls and their rims]\label{hulls}
+The exterior neighbours of \(H(C)\) form a connected set of good sites. Distinct hulls are nested or disjoint, with no edge between disjoint hulls. Under the hypothesis of Corollary~\ref{transverse}, almost surely each site lies in only finitely many hulls.
+\end{lem}
+\begin{proof}
+Every crossing of the hull boundary has its inner endpoint in \(C\), so its outer endpoint is good. The hull is connected since each hole attaches to \(C\). For clarity, join crossing edges when they lie in one triangle of a unit square or one coordinate square. Each generating cycle meets each resulting class evenly. These cycles generate all closed walks modulo two, by replacing diagonals using triangles and commuting axial steps using squares. Two classes would give a walk crossing one class just once by joining the endpoints of two representative edges on the two connected sides, as in Lemma~\ref{sea}. Hence the outer endpoints are star-connected. They carry a common residue.
+
+If one bad component lies in a hole of another, its hull stays in that hole. All remaining vertices connect to infinity avoiding the inner component, via the surrounding component if necessary. Otherwise each lies in the other's exterior. The first hull is connected, avoids the second component and meets its exterior, so lies entirely in that exterior. An edge between disjoint hulls would join their bad components.
+
+For every hull containing zero, except possibly the one with \(0\in C\), the two rays from zero along \(q\) and \(-q\) meet \(C\) on exiting. The last inside point \(nq\) at the positive exit has a bad path through \(C\) to the negative exit, reaching distance at least \(n\). Since \(d_D(nq)\le n\), this implies \(A(nq)\). Distinct components give distinct such points. Equation~\eqref{ray} excludes infinitely many by Borel--Cantelli. For another fixed site, each hull containing it but missing zero meets a fixed path to zero in its bounding bad component. Only finitely many components can do this. Take the countable intersection over sites.
+\end{proof}
+
+\begin{prop}[One period is impossible]\label{noperiod}
+Every planar extremal Gibbs state in the temperature range of Theorem~\ref{plane} has trivial period group.
+\end{prop}
+\begin{proof}
+Suppose \(\xi\) has period \(p\). On the full-measure event just obtained, fill each maximal finite hull, holes included, with the residue of its exterior rim. No infinite bad component can be enclosed in a finite hull, since to escape it would have to join the bounding component. Leave just the infinite bad components undefined. Adjacent defined sites have equal residues by Lemma~\ref{hulls}. Each directed ray \(x+nq\), \(n\ge0\), eventually has a constant defined value. Translate a fixed finite path between two starting points far enough in direction \(q\) that every vertex avoids infinite bad components. This identifies the two eventual values. Only the chosen orientation is needed.
+
+Denote the common residue by \(R_k\). Use as good event finite nesting at each vertex and eventual avoidance of infinite bad components on every forward ray. These conditions and the reading are measurable by countable graph tests. A finite change of spins changes badness and ordinary labels only on a finite set at fixed \(k\). Remove this set temporarily. Only finitely many adjacent pieces can be reattached differently and all infinite pieces stay infinite. Hence the union of infinite bad components changes by only finitely many sites. Only finitely many finite components change, each with finite hull. Unchanged hulls can change maximality only within changed hulls, and altered rim labels touch only finitely many components. Thus the good event is unchanged and the two fillings differ at most on a finite set. Give \(R_k\) a fixed default elsewhere. Overwriting an arbitrary finite set with fixed letters before reading leaves the function unchanged and makes it measurable outside that set. It is therefore a tail function.
+
+On the good event equality of the parallel readings and the corner convention give
+\[
+             R_k(T_p\sigma)=R_k(\sigma)+p\pmod {b^k\Z^2}.
+\]
+If \(\xi\) is extremal, its tail is trivial, so this residue is deterministic. Its distribution is also invariant under addition of \(p\). Choose \(k\) so large that some nonzero coordinate of \(p\) is not divisible by \(b^k\). This is impossible. The argument applies to any extremal, without assuming membership in a tracking family.
+\end{proof}
